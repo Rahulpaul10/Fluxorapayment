@@ -52,6 +52,10 @@ export const viewLoaders = {
   history: resilient(() => import('@/pages/History').then((m) => ({ default: m.History }))),
   settings: resilient(() => import('@/pages/Settings').then((m) => ({ default: m.Settings }))),
   asset: resilient(() => import('@/pages/Asset').then((m) => ({ default: m.Asset }))),
+  universal: resilient(() => import('@/pages/Universal').then((m) => ({ default: m.Universal }))),
+  nanopay: resilient(() => import('@/pages/NanoPay').then((m) => ({ default: m.NanoPay }))),
+  agent: resilient(() => import('@/pages/AgentPay').then((m) => ({ default: m.AgentPay }))),
+  circle: resilient(() => import('@/pages/Circle').then((m) => ({ default: m.Circle }))),
   explore: resilient(() => import('@/pages/Explore').then((m) => ({ default: m.Explore }))),
   analytics: resilient(() => import('@/pages/Analytics').then((m) => ({ default: m.Analytics }))),
   tx: resilient(() => import('@/pages/TxDetails').then((m) => ({ default: m.TxDetails }))),
@@ -72,7 +76,7 @@ export function prefetchView(view: View): void {
   if (key === 'bridge') void import('./bridgeKit').then((m) => m.preloadBridgeKit())
 }
 
-const ORDER: LazyView[] = ['send', 'swap', 'receive', 'pay', 'history', 'bridge', 'settings', 'asset', 'analytics', 'tx', 'bridges', 'explore']
+const ORDER: LazyView[] = ['send', 'swap', 'receive', 'pay', 'history', 'bridge', 'settings', 'asset', 'analytics', 'tx', 'bridges', 'explore', 'circle', 'universal', 'nanopay', 'agent']
 
 /** After the first screen is interactive, warm the remaining pages one at a time while the browser is idle. */
 export function prefetchAllViewsWhenIdle(): () => void {

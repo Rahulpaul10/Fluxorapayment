@@ -10,10 +10,13 @@ export interface AddressBookEntry {
   id: string
   name: string
   address: Address
+  /** Optional merchant label: what this address is for, for example "API usage". Free text the user typed, nothing else. */
+  label?: string
   createdAt: number
 }
 
 export const MAX_NAME_LENGTH = 40
+export const MAX_LABEL_LENGTH = 40
 const KEY = 'fluxora:addressbook:v1'
 const listeners = new Set<() => void>()
 let cache: AddressBookEntry[] | null = null
@@ -21,10 +24,20 @@ let cache: AddressBookEntry[] | null = null
 const PRIVATE_KEY_LIKE = /^(0x)?[0-9a-fA-F]{64}$/
 const looksLikeSeedPhrase = (text: string) => text.trim().split(/\s+/).length >= 12
 
-export type EntryCheck = { ok: true; name: string; address: Address } | { ok: false; field: 'name' | 'address'; message: string }
+export type EntryCheck = { ok: true; name: string; address: Address; label?: string } | { ok: false; field: 'name' | 'address' | 'label'; message: string }
+
+/** The optional merchant label: empty is fine, anything else must be plain short text. */
+export function validateLabel(input: string | undefined): { ok: true; label?: string } | { ok: false; message: string } {
+  const label = (input ?? '').trim().replace(/\s+/g, ' ')
+  if (!label) return { ok: true }
+  if (PRIVATE_KEY_LIKE.test(label) || looksLikeSeedPhrase(label)) return { ok: false, message: 'That looks like a private key or recovery phrase. Never enter those here.' }
+  // eslint-disable-next-line no-control-regex -- control characters are exactly what is being rejected
+  if (label.length > MAX_LABEL_LENGTH || /[\u0000-\u001f\u007f]/.test(label)) return { ok: false, message: `Use a label of up to ${MAX_LABEL_LENGTH} characters, with no control characters.` }
+  return { ok: true, label }
+}
 
 /** Pure validation, used by the form and by tests. `others` are the entries that are NOT being edited. */
-export function validateEntry(nameInput: string, addressInput: string, others: readonly AddressBookEntry[] = []): EntryCheck {
+export function validateEntry(nameInput: string, addressInput: string, others: readonly AddressBookEntry[] = [], labelInput?: string): EntryCheck {
   const name = nameInput.trim().replace(/\s+/g, ' ')
   const raw = addressInput.trim()
   if (PRIVATE_KEY_LIKE.test(raw) || PRIVATE_KEY_LIKE.test(name) || looksLikeSeedPhrase(name) || looksLikeSeedPhrase(raw)) {
@@ -42,7 +55,9 @@ export function validateEntry(nameInput: string, addressInput: string, others: r
   }
   if (others.some((e) => e.address.toLowerCase() === address.toLowerCase())) return { ok: false, field: 'address', message: 'This address is already saved.' }
   if (others.some((e) => e.name.toLowerCase() === name.toLowerCase())) return { ok: false, field: 'name', message: 'You already have an address with this name.' }
-  return { ok: true, name, address }
+  const lab = validateLabel(labelInput)
+  if (!lab.ok) return { ok: false, field: 'label', message: lab.message }
+  return { ok: true, name, address, ...(lab.label ? { label: lab.label } : {}) }
 }
 
 function read(): AddressBookEntry[] {
@@ -50,7 +65,7 @@ function read(): AddressBookEntry[] {
   try {
     const parsed = JSON.parse(localStorage.getItem(KEY) ?? '[]') as unknown
     cache = Array.isArray(parsed)
-      ? parsed.filter((e): e is AddressBookEntry => typeof e?.id === 'string' && typeof e?.name === 'string' && typeof e?.address === 'string' && isAddress(e.address))
+      ? parsed.filter((e): e is AddressBookEntry => typeof e?.id === 'string' && typeof e?.name === 'string' && typeof e?.address === 'string' && isAddress(e.address) && (e.label === undefined || typeof e.label === 'string'))
       : []
   } catch {
     cache = []
@@ -75,18 +90,18 @@ const subscribe = (cb: () => void) => {
 
 export const useAddressBook = (): AddressBookEntry[] => useSyncExternalStore(subscribe, read, read)
 
-export function addEntry(name: string, address: string): EntryCheck {
-  const check = validateEntry(name, address, read())
+export function addEntry(name: string, address: string, label?: string): EntryCheck {
+  const check = validateEntry(name, address, read(), label)
   if (!check.ok) return check
   const id = typeof crypto?.randomUUID === 'function' ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`
-  write([...read(), { id, name: check.name, address: check.address, createdAt: Math.floor(Date.now() / 1000) }])
+  write([...read(), { id, name: check.name, address: check.address, ...(check.label ? { label: check.label } : {}), createdAt: Math.floor(Date.now() / 1000) }])
   return check
 }
 
-export function updateEntry(id: string, name: string, address: string): EntryCheck {
-  const check = validateEntry(name, address, read().filter((e) => e.id !== id))
+export function updateEntry(id: string, name: string, address: string, label?: string): EntryCheck {
+  const check = validateEntry(name, address, read().filter((e) => e.id !== id), label)
   if (!check.ok) return check
-  write(read().map((e) => (e.id === id ? { ...e, name: check.name, address: check.address } : e)))
+  write(read().map((e) => (e.id === id ? { ...e, name: check.name, address: check.address, label: check.label } : e)))
   return check
 }
 

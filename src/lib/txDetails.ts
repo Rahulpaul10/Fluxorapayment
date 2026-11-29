@@ -1,7 +1,9 @@
-import { decodeFunctionData, erc20Abi, formatGwei, isHash, parseEventLogs, type Address, type Hex, type Log } from 'viem'
+import { decodeFunctionData, erc20Abi, formatGwei, isHash, parseAbi, parseEventLogs, type Address, type Hex, type Log } from 'viem'
 import { fluxoraPayAbi } from '@/config/fluxoraPay'
 import { tokenByAddress, type TokenInfo } from '@/lib/tokens'
 import { arcGasCostUsdc } from '@/lib/fees'
+
+const paymentMadeAbi = parseAbi(['event PaymentMade(uint256 indexed id, address indexed payer, address indexed recipient, uint256 amount, string memo)'])
 
 export type TxStatus = 'success' | 'failed' | 'pending' | 'not-found'
 
@@ -31,6 +33,8 @@ export interface TxDetails {
   /** Known function called, if the selector is recognised */
   method?: string
   transfers: TxTransfer[]
+  /** The payment number FluxoraPay's own event reported, when this transaction paid through that contract */
+  paymentId?: bigint
 }
 
 /** Minimal client surface, so the logic can be tested without a network. */
@@ -61,7 +65,7 @@ const isNotFound = (e: unknown) => /could not be found|not found|TransactionNotF
  * Nothing is inferred when a lookup fails: a network error is thrown so the page can offer Retry, and only a
  * genuine "not found" answer is reported as not found.
  */
-export async function loadTxDetails(client: TxReader, hash: Hex): Promise<TxDetails> {
+export async function loadTxDetails(client: TxReader, hash: Hex, opts: { payAddress?: Address } = {}): Promise<TxDetails> {
   let tx: Awaited<ReturnType<TxReader['getTransaction']>>
   try {
     tx = await client.getTransaction({ hash })
@@ -104,8 +108,12 @@ export async function loadTxDetails(client: TxReader, hash: Hex): Promise<TxDeta
     amount: l.args.value,
   }))
 
+  // The payment number comes from FluxoraPay's PaymentMade event, and only when that event was emitted by the configured contract
+  const made = opts.payAddress ? parseEventLogs({ abi: paymentMadeAbi, eventName: 'PaymentMade', logs: receipt.logs as never }).find((l) => l.address.toLowerCase() === opts.payAddress?.toLowerCase()) : undefined
+
   return {
     ...base,
+    ...(made ? { paymentId: made.args.id } : {}),
     status: receipt.status === 'success' ? 'success' : 'failed',
     blockNumber: receipt.blockNumber,
     timestamp,

@@ -1,5 +1,5 @@
 {
-  "retrievedAt": "2026-11-20T14:38:16.980Z",
+  "retrievedAt": "2026-11-29T05:02:26.142Z",
   "sources": {
     "ecosystem": "https://www.arc.io/ecosystem",
     "blog": "https://www.arc.io/blog",
@@ -7,67 +7,77 @@
     "home": "https://www.arc.io"
   },
   "partnersListedByArc": 99,
-  "partnersInStructuredData": 99,
+  "partnersInStructuredData": 219,
   "partners": [
     {
       "name": "0x",
       "description": "0x is an open-source decentralized exchange infrastructure provider and developer toolkit.",
       "url": "https://0x.org/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ab35158b4f9d76adae1a554_6ab351570c887e14ae8b1b60_0x-logo.png"
     },
     {
       "name": "1inch",
       "description": "The 1inch swap aggregator is your gateway to secure and efficient DeFi.",
       "url": "https://1inch.com/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ab3516244c2156302ff891a_6ab3516207e3351cc8f9a53a_1inch-logo.png"
     },
     {
       "name": "1Shot",
       "description": "",
       "url": "https://1shotapi.com/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6afba1dbed5805a9c10671b2_6afba1da542c060d07d993dd_1shot-logo.png"
     },
     {
       "name": "Aave",
       "description": "Aave is an Open Source Protocol to create Non-Custodial Liquidity Markets to earn interest on supplying and borrowing assets",
       "url": "https://aave.com/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6900dc93490611b54729de1b_Logomark-dark.svg"
     },
     {
       "name": "Absa",
       "description": "With Absa Digital Banking services, you can open a bank account, get a loan, or sign up for internet banking quickly.",
       "url": "https://www.absa.co.za/personal/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/693187304c807d0ace36d656_Absa%20logo%20badge_RGB_Passion_PNG.png"
     },
     {
       "name": "Across",
       "description": "Across uses an intent-based design to deliver near-instant transfers.",
       "url": "https://across.to/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fd17220510c245fc5c4bae_Across%20Logomark%20Aqua%20Circle.svg"
     },
     {
       "name": "Alchemy",
       "description": "Build and scale apps onchain with Alchemy's RPC APIs, data APIs, and developer tools across 100+ blockchains.",
       "url": "https://www.alchemy.com",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fbd65066ce5c45d267be27_alchemy-mark-blue-gradient.svg"
     },
     {
       "name": "Alcove",
       "description": "A software infrastructure and API-first reference layer built for environmental and energy transition asset markets.",
       "url": "https://alcovewallet.com/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ab581604a1402fd276038d6_6ab5815c440626c238d5a9dd_alcove-logo.png"
     },
     {
       "name": "Aleo (via xReserve)",
       "description": "Aleo is a blockchain that supports fully private transactions on Ledger hardware wallets.",
       "url": "https://www.aleo.org",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ae15036b73b6c2bc7f03fd1_6ae15035da437e788e07be9b_aleo-via-xreserve-logo.svg"
     },
     {
       "name": "Allium",
       "description": "Stream blockchain events to your systems in real time. Full chain data or filtered streams, without building infrastructure.",
       "url": "https://www.allium.so/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ae1805c54b35346d82f8fd3_6ae1805ba91f6e49f1e090d0_allium-logo.png"
     },
     {
       "name": "Allnodes",
@@ -75,7 +85,8 @@
       "url": "https://arc.publicnode.com/",
       "tags": [
         "RPC Providers"
-      ]
+      ],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ae1848f976c071fafbda2fa_6ae1844c81175669950c0882_allnodes-logo.svg"
     },
     {
       "name": "AllUnity",
@@ -83,37 +94,43 @@
       "url": "https://allunity.com/",
       "tags": [
         "Stablecoin Issuers"
-      ]
+      ],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/695fe1b471d894335b2b9fa5_AU-logo.jpg"
     },
     {
       "name": "Anchorage",
       "description": "A premier institutional digital asset platform and home to the first federally chartered digital asset bank in the US.",
       "url": "https://www.anchorage.com/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ae110f28599fd226e05f8f8_6ae110f01630b70483199bf4_anchorage-logo.png"
     },
     {
       "name": "Argus",
       "description": "Argus is an Arc-native token launchpad and decentralized finance (DeFi) infrastructure project.",
       "url": "https://argus.world/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ac6a7c30373161deb259d0a_argus-3d.png"
     },
     {
       "name": "Aster",
       "description": "Trade perpetuals on Aster, the top DEX with low fees, deep liquidity, multichain support, high leverage and yield.",
       "url": "https://www.asterdex.com/en",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ab354f9143d71eb72135755_6ab354f860107e360c945f2c_aster-logo.png"
     },
     {
       "name": "Augustus",
       "description": "Institutional grade platform for crypto. Secure software for the management and settlement of digital assets.",
       "url": "https://www.augustus.com",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ab33e60dac7bcd2b96d7a26_6ab33e5f7485c30a040eb47e_augustus-logo.jpeg"
     },
     {
       "name": "Auros",
       "description": "Auros Global is a proprietary crypto trading firm delivering institutional liquidity, advanced market making, and more.",
       "url": "https://www.auros.global/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6900d4971e59f9db04f66f37_Auros-Logo-Black.svg"
     },
     {
       "name": "Avenia",
@@ -121,37 +138,43 @@
       "url": "https://avenia.io/",
       "tags": [
         "Stablecoin Issuers"
-      ]
+      ],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fbd718b88c79624388e504_avenia-icon.svg"
     },
     {
       "name": "B2C2",
       "description": "Institutional solutions for Asset Managers, Funds, Banks, Brokers, Exchanges, DATs, Fintechs, and Crypto Projects.",
       "url": "https://www.b2c2.com/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6900d4d86cd4c3c2a98dbe86_B2C2_Colour_Logo.png"
     },
     {
       "name": "Backpack",
       "description": "A web3 platform featuring a self-custody crypto wallet, a centralized exchange, and tokenized stock brokerage services.",
       "url": "https://backpack.exchange/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ab35c4fe7bfa7286364dcb9_6ab35c4ee6c64edb45bbb7fb_backpack-logo.jpeg"
     },
     {
       "name": "Bank Frick",
       "description": "An entrepreneurial and innovative Bank for financial intermediaries and professional clients.",
       "url": "https://www.bankfrick.li/en",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fbd7d81a420d2fcf8ee29e_bankfrick-icon.svg"
     },
     {
       "name": "Bankr",
       "description": "Bankr is an AI agent that can buy, sell, swap coins and place limit orders.",
       "url": "https://bankr.bot/terminal",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ab353e9532a9dc7af44ae51_6ab353e880f979573dfb1fd7_bankr-logo.svg"
     },
     {
       "name": "BCW",
       "description": "BCW Group is an enterprise solutions firm & venture studio dedicated to building cloud, Web3 & AI infrastructure.",
       "url": "https://www.bcw.group/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ae18068d55d98be5e56ec7d_6ae18067b01bcbfdb71de67c_bcw-logo.webp"
     },
     {
       "name": "BDACS (KRW1)",
@@ -159,19 +182,22 @@
       "url": "https://krw1.kr/",
       "tags": [
         "Stablecoin Issuers"
-      ]
+      ],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/693187c663bdbaf3ca02e2c8_%5BBDACS%5DLOGO_Horizon.png"
     },
     {
       "name": "Binance",
       "description": "Buy and trade BTC, ETH, XRP and more on Binance. Enjoy low fees, fast payments, and a trusted platform for crypto trading.",
       "url": "https://binance.com",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ab35a5b776b2468728c143f_6ab35a5aea3e95a7e57127e4_binance-logo.webp"
     },
     {
       "name": "Binance Wallet",
       "description": "Trade memes, tokenized stocks, perps and Alpha tokens, or trade on prediction markets with Binance Wallet.",
       "url": "https://web3.binance.com/en-ZA/about?chain=bsc",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6aa35649e889367018fa9870_6aa35648d2d2a1e8d32598d6_binance-wallet-logo.png"
     },
     {
       "name": "Birdeye",
@@ -179,25 +205,29 @@
       "url": "https://www.birdeye.so",
       "tags": [
         "Analytics"
-      ]
+      ],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ace78c9f75eadbab513deb2_6ace78c86eb3f570a783c3d1_birdeye-logo.png"
     },
     {
       "name": "Bitget Wallet",
       "description": "Bitget is a cryptocurrency exchange that was originally founded in Singapore in 2018.",
       "url": "https://web3.bitget.com/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ab35c5a2b1b164fb7f4c1bd_6ab35c5a4a52accb54fe1a26_bitget-wallet-logo.jpeg"
     },
     {
       "name": "BitGo",
       "description": "BitGo's prime platform brings trading, financing, collateral management, and settlement together into one operational flow.",
       "url": "https://www.bitgo.com/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fff9093fe36d2f5f6dfa1d_BitGo_Logo.png"
     },
     {
       "name": "Bitrue",
       "description": "Buy and sell top cryptocurrencies on Bitrue — a secure crypto trading platform with low fees and fast execution.",
       "url": "https://www.bitrue.com/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ab35a9c7f42bd6d90dcf153_6ab35a9be6c64edb45bad7af_bitrue-logo.png"
     },
     {
       "name": "Bitso / Juno",
@@ -205,13 +235,15 @@
       "url": "https://buildwithjuno.com/en-US",
       "tags": [
         "Stablecoin Issuers"
-      ]
+      ],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6900d5095deb956f5b0735a6_Juno-Logo-NoCaps.png"
     },
     {
       "name": "Bitvavo",
       "description": "Bitvavo enables you to earn passive returns on your crypto.",
       "url": "https://bitvavo.com/en",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fff5da6ab2b93711a003e4_bitvavo-mark-and-logo-black.png"
     },
     {
       "name": "BlackRock",
@@ -219,7 +251,8 @@
       "url": "https://www.blackrock.com/us/individual",
       "tags": [
         "Tokenized Assets"
-      ]
+      ],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fffa71ebcaee49faa00df3_blackrock-logo-1.svg"
     },
     {
       "name": "Blockaid",
@@ -227,7 +260,8 @@
       "url": "https://blockaid.io",
       "tags": [
         "Analytics"
-      ]
+      ],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ae134183ee99ed7b76666bf_6ae13416679fa96b08c0e958_blockaid-logo.svg"
     },
     {
       "name": "Blockdaemon",
@@ -235,13 +269,15 @@
       "url": "https://www.blockdaemon.com/",
       "tags": [
         "Analytics"
-      ]
+      ],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fd16e00a1722c911996a98_Blockdaemon-Badge-Purple.svg"
     },
     {
       "name": "Blockradar",
       "description": "Blockradar enables fast, low-cost money transfers for individuals across borders with stablecoins.",
       "url": "https://blockradar.co",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/695d54d23699edb39fe9a5ec_blockradar-icon.svg"
     },
     {
       "name": "Blockscout",
@@ -250,73 +286,85 @@
       "tags": [
         "Analytics",
         "RPC Providers"
-      ]
+      ],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fd1693c81ea40549a75b31_blockscout-icon.svg"
     },
     {
       "name": "BNY",
       "description": "BNY is a global financial services platforms company at the heart of the world's capital markets.",
       "url": "https://www.bny.com/corporate/global/en.html",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/69000ba51ab8f99f889556ca_BNY_logo_2024.svg.png"
     },
     {
       "name": "Bridge",
       "description": "A stablecoin platform built for developers. Enable quick, easy, and cost-effective global money movement.",
       "url": "https://www.bridge.xyz/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fd16415277266bdbbdbb9c_bridge-icon.svg"
     },
     {
       "name": "Bron",
       "description": "Bron is a non-custodial wallet that lets you lose devices, passwords, and backups.",
       "url": "https://bron.org/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fbb19afaa2183a52f1d1c5_Bron%20logo%20sq.svg"
     },
     {
       "name": "BTG Pactual",
       "description": "BTG Pactual is a federally chartered bank offering banking, investment, credit, mortgage, & cross-border financial services.",
       "url": "https://www.btgpactual.us/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fbdb2fd262988a300a3e12_btgpactual-icon.svg"
     },
     {
       "name": "Bungee",
       "description": "Bungee is a multi-chain liquidity marketplace, bridge aggregator, and trading platform built on the Socket Protocol.",
       "url": "https://www.bungee.exchange",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ae15740cb7eaf1d6ffbf81a_6ae1573e9444c0abc1319f77_bungee-logo.svg"
     },
     {
       "name": "BVNK",
       "description": "Enterprise stablecoin payments infrastructure. Build financial products, unlock new markets, move money across 130+ countries",
       "url": "https://www.bvnk.com/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6aee27e971d0e4e57ea19b89_bvnk-logo.svg"
     },
     {
       "name": "Bybit",
       "description": "Crypto trading experience elevated. Buy, sell, trade BTC, altcoins & NFTs.",
       "url": "https://www.bybit.com/en",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fff664f1d4ebb37b6aa576_bybit-logo_brandlogos.net_viubj-512x512.png"
     },
     {
       "name": "Cactus Custody",
       "description": "Cactus Custody is a qualified custodian acting within regulatory guidelines to provide custody services for institutions.",
       "url": "https://www.mycactus.com/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6a83b5cd4b6972db3ab020c8_6a83b5ccd4b17475d5af105d_cactus-custody-logo.png"
     },
     {
       "name": "Careem",
       "description": "Careem makes it easier to move around, order food and groceries, manage payments, and more.",
       "url": "https://www.careem.com/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fbdcc3df02625c3cac2dd9_careem.avif"
     },
     {
       "name": "Catena Labs",
       "description": "Catena is the banking and governance platform for AI agents that supports payments, treasury, and other services.",
       "url": "https://catenalabs.com/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fbddab65d23850904bf2a9_Catena-icon.svg"
     },
     {
       "name": "Ceffu",
       "description": "An institutional digital asset platform offering custody and liquidity solutions to secure, manage, and utilize your crypto.",
       "url": "https://www.ceffu.com/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ae117f7dbb9e874c5351b63_6ae117f6bcc1cfc4296843e0_ceffu-logo.png"
     },
     {
       "name": "Centrifuge",
@@ -324,7 +372,8 @@
       "url": "https://centrifuge.io/",
       "tags": [
         "Tokenized Assets"
-      ]
+      ],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6900dddac70d84fd07dcf2b3_logomark-dark.svg"
     },
     {
       "name": "Chainalysis",
@@ -332,31 +381,36 @@
       "url": "https://www.chainalysis.com/",
       "tags": [
         "Analytics"
-      ]
+      ],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/69fe60126109ba8fcd60cb02_Chainalysis_Mark_RGB_Orange.svg"
     },
     {
       "name": "Chainlink",
       "description": "Chainlink is a leading decentralized oracle network that acts as crucial infrastructure for the blockchain industry.",
       "url": "https://chain.link/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fffb074f79406a3b36d2ca_Chainlink_Logo_Blue.svg.png"
     },
     {
       "name": "Chronicle Labs",
       "description": "Chronicle Labs provides cost-efficient, decentralized, and verifiable blockchain oracles. Secure data feeds for Web3.",
       "url": "https://chroniclelabs.org/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6a2305e453bbfbad35eaf4f6_Chronicle_Green-Logo.png"
     },
     {
       "name": "Coinbase",
       "description": "Coinbase is a secure online platform for buying, selling, transferring, and storing cryptocurrency.",
       "url": "https://www.coinbase.com/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fff8662cabb6a83be7fbce_Coinbase.svg%20(1).png"
     },
     {
       "name": "Coincheck",
       "description": "Buy and sell cryptocurrency for as little as 500 JPY 24/7. Transfer & Deposit funds instantly.",
       "url": "https://coincheck.com/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fff6dcd4da5d59bb4d2000_ccg%20logo%20(1).svg"
     },
     {
       "name": "CoinGecko",
@@ -364,7 +418,8 @@
       "url": "https://www.coingecko.com/",
       "tags": [
         "Analytics"
-      ]
+      ],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6aa35d5189d5294d8a9db5c3_6aa35d50fa954cb2558fcdf5_coingecko-logo.png"
     },
     {
       "name": "CoinMarketCap",
@@ -372,67 +427,78 @@
       "url": "https://coinmarketcap.com",
       "tags": [
         "Analytics"
-      ]
+      ],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ae1807593362bcf12cd4973_6ae18074d1f4736a6a40c5c5_coinmarketcap-logo.jpeg"
     },
     {
       "name": "Coins.ph",
       "description": "BSP-regulated wallet for Filipinos. Pay bills, Use QRPH at 600k+ stores, send money home in seconds, and more.",
       "url": "https://www.coins.ph/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ab35aa8e7bfa72863645709_6ab35aa763d3e92efee6b8f1_coins-ph-logo.jpeg"
     },
     {
       "name": "Commerzbank",
       "description": "Commerzbank is the leading bank for the German Mittelstand and a strong partner for around 24,000 corporate client groups.",
       "url": "https://www.commerzbank.de/group/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6931882e2b90a9f4d3623462_CB-2022-Logo_centered_RGB_positive.png"
     },
     {
       "name": "Copper",
       "description": "Copper is a digital asset infrastructure provider offering custody, prime services, and collateral management.",
       "url": "https://copper.co/en",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6900d645d336a98436515ebb_Copper%20logo%20(4).png"
     },
     {
       "name": "Copperx",
       "description": "Accept stablecoin payments, open financial accounts, and send money globally with Copperx.",
       "url": "https://copperx.io/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/69319187a6d5259dd7998dee_Copperx.svg"
     },
     {
       "name": "Corpay",
       "description": "Corpay gives you the tools to move money securely and stay confident in every transaction.",
       "url": "https://www.corpay.com/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6900d67855379d9a2f979ac3_Corpay_Logo_RedCaret_RGB.svg"
     },
     {
       "name": "Crossmint",
       "description": "All-in-one stablecoin infrastructure for enterprises.",
       "url": "https://www.crossmint.com/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fd155a120921d12e223675_crossmint-mark-green.svg"
     },
     {
       "name": "Cumberland",
       "description": "Cumberland provides deep, dependable liquidity in cryptoassets.",
       "url": "https://www.cumberland.io/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fffe526176dc96ae525651_cumberland-1.webp"
     },
     {
       "name": "Curve",
       "description": "Curve Finance is a decentralized exchange (DEX) specifically optimized for swapping assets with similar values.",
       "url": "https://www.curve.finance/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/69009e8512a9ffeab77e7983_CRV-200x200-transparent.png"
     },
     {
       "name": "Cycles",
       "description": "With Cycles, anyone can clear their debts in a private, secure, and accessible way, using any type of currency.",
       "url": "https://pay.cycles.money/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ab354ae8399c15649ebd0c7_6ab354ae532a9dc7af450585_cycles-logo.png"
     },
     {
       "name": "DCent",
       "description": "Maker of the world's first fingerprint-secured hardware wallet. DCent helps you step into future finance on your own terms.",
       "url": "https://dcentwallet.com/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ab35c6791dbef2f3eae46f5_6ab35c67b817438c026fbadd_dcent-logo.webp"
     },
     {
       "name": "DeFiLlama",
@@ -440,31 +506,36 @@
       "url": "https://defillama.com",
       "tags": [
         "Analytics"
-      ]
+      ],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ae1817fee00d473fdcfbfa1_6ae1816e9fd3f813597098a2_defillama-logo.png"
     },
     {
       "name": "Definitive",
       "description": "Definitive is a non-custodial trading platform for on-chain assets. Offers professional-grade execution on 11+ EVM chains.",
       "url": "https://www.definitive.fi/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ab3550880f979573dfb7fde_6ab3550660107e360c9462f7_definitive-logo.jpeg"
     },
     {
       "name": "DFNS",
       "description": "Core banking platform for digital assets. DFNS enables banks, fintechs, and businesses around the world to run financial ops.",
       "url": "https://dfns.co/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6a76caafaaea940810054210_6a76caafe1dd29d210ffa3d4_dfns-logo.svg"
     },
     {
       "name": "Dialectic",
       "description": "Dialectic combines machine intelligence with crypto-native primitives to build superior financial compounding machines.",
       "url": "https://dialectic.com/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ab3512636a80cd3fcb5d349_6ab35125143d71eb721215f4_dialectic-logo.jpeg"
     },
     {
       "name": "Digital Garage",
       "description": "Digital Garage operates Crypto Garage, a fintech subsidiary focused on institutional blockchain financial services.",
       "url": "https://www.garage.co.jp/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ab354cd36a80cd3fcb72581_6ab354cd8c9c964099a4aeb3_digital-garage-logo.jpeg"
     },
     {
       "name": "Dinari",
@@ -472,19 +543,22 @@
       "url": "https://dinari.com/",
       "tags": [
         "Tokenized Assets"
-      ]
+      ],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6a83b9503824da071f077f94_6a83b95080a7281f7040cf5a_dinari-logo.png"
     },
     {
       "name": "Doppler",
       "description": "The protocol for creating and distributing tokens with fair price discovery, MEV protection, and built-in paths to liquidity.",
       "url": "https://doppler.finance",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ab3541ca8a493c3b9b631aa_6ab3541cfe46302ea5f2ccca_doppler-logo.jpeg"
     },
     {
       "name": "Dromos Labs",
       "description": "Dromos Labs builds decentralized systems and infrastructure that give users greater stake and control in the new economy.",
       "url": "https://dromos.xyz/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fd14e924a1c7acfeb176e1_Dromos%20Logo%20Symbol.svg"
     },
     {
       "name": "dRPC",
@@ -492,7 +566,8 @@
       "url": "https://drpc.org/",
       "tags": [
         "RPC Providers"
-      ]
+      ],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/693189f3f45a0c21e76aa407_dRPC_fullcollor_black-2-png.webp"
     },
     {
       "name": "DTCC",
@@ -500,7 +575,8 @@
       "url": "https://www.dtcc.com",
       "tags": [
         "Validators"
-      ]
+      ],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ab33c857485c30a040daa27_6ab33c85c3d7f9b77bf0a84c_dtcc-logo.png"
     },
     {
       "name": "Dune",
@@ -508,25 +584,29 @@
       "url": "https://dune.com",
       "tags": [
         "Analytics"
-      ]
+      ],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ae182024cacdb3637932e12_6ae181ecee5b2575f0f6353f_dune-logo.svg"
     },
     {
       "name": "Dynamic",
       "description": "Dynamic combines authentication, smart wallets, and secure key management into one flexible SDK.",
       "url": "https://www.dynamic.xyz/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fd14b4a6585fdb17dae834_dynamic-icon.svg"
     },
     {
       "name": "Eco",
       "description": "Connects digital asset markets through stablecoins and moves money across onchain markets and tokenization platforms.",
       "url": "https://www.eco.com",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ae15e4516e5b5348c92fd29_6ae15e435fb68bc404714b45_eco-logo.svg"
     },
     {
       "name": "edgeX",
       "description": "edgeX is a decentralized trading platform for perpetual futures (commodities, stocks, and crypto) and spot markets.",
       "url": "https://pro.edgex.exchange/en-US/home",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ab3542580f979573dfb306e_6ab354252f68f49ceb68d5e3_edgex-logo.png"
     },
     {
       "name": "Elliptic",
@@ -534,37 +614,43 @@
       "url": "https://www.elliptic.co/",
       "tags": [
         "Analytics"
-      ]
+      ],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6900d6cdd62ab7d26eac56f9_elliptic-logo-black.svg"
     },
     {
       "name": "ether.fi",
       "description": "ether.fi is one account for your money. Hold, earn, borrow, spend, trade, and send crypto, tokenized stocks, and metals.",
       "url": "https://www.ether.fi/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ab35c7669ef76b1daeb7c62_6ab35c75776b2468728d1fee_ether-fi-logo.png"
     },
     {
       "name": "Exodus",
       "description": "Exodus makes it easy to buy and sell crypto using your credit or debit card, bank account, Apple Pay, or Google Pay.",
       "url": "https://www.exodus.com",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fbe0b98635f0b30354af30_Exodus_symbol.svg"
     },
     {
       "name": "Extended",
       "description": "Extended replaces siloed markets with a unified margin system, enabling users to trade crypto and TradFi.",
       "url": "https://extended.exchange/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ab35614b817438c026ce891_6ab356131c257ca22f945da9_extended-logo.png"
     },
     {
       "name": "Fast",
       "description": "Fast is the payments infrastructure for AI agents — instant, programmable, and built for the agentic economy.",
       "url": "https://fast.xyz/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ae16c68777f477452c6ce26_6ae165514d3c809ee40d2db9_fast-logo.svg"
     },
     {
       "name": "FAZE",
       "description": "A Uniswap v4-native memecoin and token launchpad built on the Arc chain.",
       "url": "https://faze.fun",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6acf16f935ba975aacb36dd3_6acf16f8999599e1856ab88f_faze-logo.jpeg"
     },
     {
       "name": "Figment",
@@ -572,31 +658,36 @@
       "url": "https://figment.io",
       "tags": [
         "Validators"
-      ]
+      ],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ae1848d976c071fafbda2c8_6ae18449df33246475831fef_figment-logo.svg"
     },
     {
       "name": "Fireblocks",
       "description": "Fireblocks offers enterprise grade digital asset and stablecoin infrastructure that powers financial possibility.",
       "url": "https://fireblocks.com/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6900daae9b765d70fc08501f_Logotype-Network_Navy.svg"
     },
     {
       "name": "Fluid",
       "description": "Fluid makes lending and borrowing on DeFi easier, safer, and more efficient.",
       "url": "https://fluid.io/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6900e10b5adc0e69ee07601a_fluid-icon.svg"
     },
     {
       "name": "fomo",
       "description": "fomo is the ultimate cross-chain trading app. Trade any asset across supported chains in one click without bridging.",
       "url": "https://fomo.family/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ab3561e0e71e3f8be3050d7_6ab3561d2f76c8e575a2d37f_fomo-logo.png"
     },
     {
       "name": "Fordefi",
       "description": "Fordefi is an institutional-grade multi-party computation (MPC) crypto wallet and security platform built for DeFi.",
       "url": "https://fordefi.com/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ae11f03e5d952271e4b089e_6ae11efe309a2796b8c22134_fordefi-logo.svg"
     },
     {
       "name": "Forte AUD",
@@ -604,37 +695,43 @@
       "url": "https://www.forteaud.com/",
       "tags": [
         "Stablecoin Issuers"
-      ]
+      ],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fbe23ec7329ee0ab66b5ba_Forte.svg"
     },
     {
       "name": "Forte Securities",
       "description": "Forte Securities is an independent and global financial group offering brokerage, custody and asset management.",
       "url": "https://fortesecurities.com/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fbe41a4b9d288ed469bedf_forte-securities-icon.svg"
     },
     {
       "name": "Fun.xyz",
       "description": "Fun offers high converting rails to execute blockchain actions. Optimize your funding rails, reach new customers, and more.",
       "url": "https://fun.xyz",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/68fd146c435fbeb9f716d377_funxyz-icon.svg"
     },
     {
       "name": "Galaxy",
       "description": "Galaxy is a global leader in digital assets and AI infrastructure, serves institutions, startups, protocols, and investors.",
       "url": "https://www.galaxy.com/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6900dbae9f4652baeabfe978_Galaxy_Lockup_Horizontal_Black.png"
     },
     {
       "name": "Gate",
       "description": "Gate is a US-based crypto exchange that enables users to trade, spot, convert, and earn.",
       "url": "https://www.gate.com/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ab35ab569ef76b1daeb2b61_6ab35ab4e6c64edb45bae7b9_gate-logo.png"
     },
     {
       "name": "Gauntlet",
       "description": "Gauntlet is a yield curator, delivering data-driven strategies for capital allocators, fintechs, institutions, and more.",
       "url": "https://gauntlet.network",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6ab3513505e89eabf5ce49cb_6ab351348399c15649ea8331_gauntlet-logo.png"
     },
     {
       "name": "Goldsky",
@@ -643,21 +740,29 @@
       "tags": [
         "Analytics",
         "RPC Providers"
-      ]
+      ],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6aa35d2f01438cf0b62985b3_goldsky-logo-circular-large.png"
     },
     {
       "name": "Hashkey",
       "description": "HashKey Global is licensed by the Bermuda Monetary Authority (BMA), ensuring a secure and compliant trading environment.",
       "url": "https://www.hashkey.com/en-US/",
-      "tags": []
+      "tags": [],
+      "logo": "https://cdn.prod.website-files.com/68af181813eec5493447a1ae/6931898b18d709a190ef7167_20251024-125744.png"
     }
   ],
   "posts": [
     {
+      "title": "Give Your Staff an AI Agent That Pays, Inside Your Rules​",
+      "url": "https://www.arc.io/blog/give-your-staff-an-ai-agent-that-pays-inside-your-rules",
+      "topic": "Developer insights",
+      "publishedAt": "2026-11-23T16:50:34.943Z"
+    },
+    {
       "title": "Build a Consumer Bitcoin App with Arc Studio's Uniswap Skill",
       "url": "https://www.arc.io/blog/build-a-consumer-bitcoin-app-with-arc-studios-uniswap-skill",
       "topic": "Developer insights",
-      "publishedAt": "2026-11-18T15:51:28.765Z"
+      "publishedAt": "2026-11-19T21:38:29.613Z"
     },
     {
       "title": "Indexing and Simulating Arc Correctly",
@@ -718,12 +823,6 @@
       "url": "https://www.arc.io/blog/how-earn-kit-keeps-usdc-in-arc-apps-productive-with-morpho-vaults",
       "topic": "Partner spotlights",
       "publishedAt": "2026-10-21T22:55:50.831Z"
-    },
-    {
-      "title": "How Pulsar Is Building a Cross-Border Money Experience With Arc",
-      "url": "https://www.arc.io/blog/how-pulsar-is-building-a-cross-border-money-experience-with-arc",
-      "topic": "Partner spotlights",
-      "publishedAt": "2026-10-07T18:41:43.067Z"
     }
   ],
   "docs": {
@@ -1014,5 +1113,31 @@
         }
       ]
     }
-  ]
+  ],
+  "rpc": {
+    "chainId": 5042,
+    "mainnetPrimary": "https://rpc.mainnet.arc.io",
+    "mainnetProviders": [
+      {
+        "name": "Primary",
+        "url": "https://rpc.mainnet.arc.io"
+      },
+      {
+        "name": "Alchemy",
+        "url": "https://arc-mainnet.g.alchemy.com/v2/YOUR_API_KEY"
+      },
+      {
+        "name": "Blockdaemon",
+        "url": "https://rpc.blockdaemon.mainnet.arc.io"
+      },
+      {
+        "name": "dRPC",
+        "url": "https://rpc.drpc.mainnet.arc.io"
+      },
+      {
+        "name": "QuickNode",
+        "url": "https://rpc.quicknode.mainnet.arc.io"
+      }
+    ]
+  }
 }

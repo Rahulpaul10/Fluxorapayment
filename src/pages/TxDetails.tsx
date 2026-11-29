@@ -9,6 +9,8 @@ import { fmtDate, fmtToken, shortAddr } from '@/lib/format'
 import { gweiText, loadTxDetails, parseTxHash, type TxReader, type TxStatus } from '@/lib/txDetails'
 import { nameFor, useAddressBook } from '@/lib/addressBook'
 import { useOnchainDetails } from '@/lib/onchainMode'
+import { FLUXORA_PAY_ADDRESS } from '@/config/fluxoraPay'
+import { PaymentSummary } from '@/components/PaymentSummary'
 import { Card, CopyButton, ExplorerLink, Notice, PageTitle, Row, Spinner, TokenIcon } from '@/components/ui'
 
 const STATUS: Record<TxStatus, { label: string; tone: string; Icon: typeof Clock }> = {
@@ -52,7 +54,7 @@ export function TxDetails({ hash: hashParam, chainParam, navigate }: { hash?: st
     refetchInterval: (q) => (q.state.data?.status === 'pending' ? 4000 : false),
     queryFn: async () => {
       if (!client || !hash) throw new Error('no client')
-      return loadTxDetails(client as unknown as TxReader, hash)
+      return loadTxDetails(client as unknown as TxReader, hash, { payAddress: FLUXORA_PAY_ADDRESS })
     },
   })
 
@@ -118,6 +120,8 @@ export function TxDetails({ hash: hashParam, chainParam, navigate }: { hash?: st
               </div>
             )}
           </Card>
+
+          <PaymentSummary tx={tx} chainId={network.id} />
 
           {tx.transfers.length > 0 && (
             <Card className="space-y-2">

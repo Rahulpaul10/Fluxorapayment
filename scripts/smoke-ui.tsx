@@ -42,6 +42,14 @@ window.addEventListener('error', (e) => errors.push(`window error: ${e.message}`
 window.addEventListener('unhandledrejection', (e) => errors.push(`unhandled rejection: ${String((e).reason).slice(0, 300)}`))
 
 const React = await import('react')
+// The Explore page fetches the published Arc feed; give it the project's own feed file from a local server so the
+// smoke test does not depend on the repository being online (and so a missing file is not reported as a page error).
+const { readFileSync } = await import('node:fs')
+const { createServer } = await import('node:http')
+const feedFile = readFileSync(new URL('../public/arc-content.json', import.meta.url), 'utf8')
+const feedServer = createServer((_req, res) => { res.writeHead(200, { 'access-control-allow-origin': '*', 'content-type': 'application/json' }); res.end(feedFile) })
+await new Promise<void>((ok) => feedServer.listen(0, '127.0.0.1', ok))
+process.env.VITE_ARC_CONTENT_URL = `http://127.0.0.1:${(feedServer.address() as { port: number }).port}/arc-content.json`
 const { createRoot } = await import('react-dom/client')
 const { WagmiProvider, createConfig } = await import('wagmi')
 const { connect, disconnect } = await import('wagmi/actions')
@@ -53,7 +61,7 @@ const { default: App } = await import('../src/App')
 
 // A neutral, public address with no keys held here: read-only data only.
 const ACCOUNT = '0x000000000000000000000000000000000000dEaD' as const
-const ALL_ROUTES = ['/', '/send', '/receive', '/swap', '/bridge', '/pay', '/history', '/settings', '/analytics', '/bridges', '/asset?token=USDC', '/tx?hash=0x1234', '/pay?to=0x000000000000000000000000000000000000dEaD&amount=1&token=USDC']
+const ALL_ROUTES = ['/', '/send', '/receive', '/swap', '/bridge', '/pay', '/history', '/settings', '/analytics', '/bridges', '/circle', '/universal', '/nanopay', '/agent', '/explore', '/asset?token=USDC', '/tx?hash=0x1234', '/pay?to=0x000000000000000000000000000000000000dEaD&amount=1&token=USDC']
 
 const ROUTES = process.env.ONLY ? ALL_ROUTES.filter((r) => process.env.ONLY?.split(',').includes(r)) : ALL_ROUTES
 const WAIT = Number(process.env.WAIT ?? 0)

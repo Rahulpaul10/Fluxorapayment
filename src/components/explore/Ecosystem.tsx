@@ -1,22 +1,38 @@
 import { useMemo, useState } from 'react'
 import clsx from 'clsx'
-import { ArrowUpRight, Search } from 'lucide-react'
-import { ARC_CONTENT, GROUPS, buildListings, type Group, type Listing } from '@/content/arcContent'
-import { SourceTag } from './SourceTag'
+import { ArrowUpRight, Building2, Search } from 'lucide-react'
+import { GROUPS, buildListings, type Group, type Listing } from '@/content/arcContent'
+import { useArcContent } from '@/hooks/useArcContent'
+import { FeedStatus } from './FeedStatus'
 
 const PAGE = 24
-const PALETTE = ['#8257FF', '#27D9FF', '#FF55B8', '#20D6A0', '#FFB04D']
-const colorFor = (name: string) => PALETTE[[...name].reduce((n, c) => n + c.charCodeAt(0), 0) % PALETTE.length]
+/**
+ * The partner's own logo, as shown on Arc's ecosystem page. A listing with no usable logo, or one whose image fails to
+ * load, gets a plain neutral placeholder: no letter, no invented mark. Every logo sits in the same 40px tile.
+ */
+function Logo({ l }: { l: Listing }) {
+  const [failed, setFailed] = useState(false)
+  const showLogo = Boolean(l.logo) && !failed
+  return (
+    <span
+      className={clsx('flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border p-1', showLogo ? 'border-white/10 bg-[#ffffff]' : 'border-white/10 bg-white/5')}
+      aria-hidden="true"
+    >
+      {showLogo ? (
+        <img src={l.logo} alt="" width={32} height={32} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} className="h-8 w-8 object-contain" data-testid="eco-logo" />
+      ) : (
+        <Building2 size={18} className="text-slate-400" data-testid="eco-logo-fallback" />
+      )}
+    </span>
+  )
+}
 
 function Card({ l }: { l: Listing }) {
-  const c = colorFor(l.name)
   return (
     <li>
       <a href={l.url} target="_blank" rel="noopener noreferrer" className="glass lift group flex h-full min-h-[150px] flex-col gap-2.5 rounded-2xl p-4" data-testid="eco-card">
         <span className="flex items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-display text-base font-bold text-[#ffffff]" style={{ background: `linear-gradient(135deg, ${c}, ${c}99)` }} aria-hidden="true">
-            {l.name.slice(0, 1).toUpperCase()}
-          </span>
+          <Logo l={l} />
           <span className="min-w-0 flex-1 truncate font-display text-base font-semibold text-white">{l.name}</span>
           <ArrowUpRight size={16} className="shrink-0 text-slate-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
         </span>
@@ -36,7 +52,8 @@ function Card({ l }: { l: Listing }) {
 
 /** Every card comes from Arc's own ecosystem page or the provider lists in Arc's docs. The groups are Arc's own labels, nothing is guessed. */
 export function Ecosystem() {
-  const all = useMemo(() => buildListings(), [])
+  const { state, refreshing, refresh } = useArcContent()
+  const all = useMemo(() => buildListings(state.content), [state.content])
   const [group, setGroup] = useState<'all' | Group>('all')
   const [q, setQ] = useState('')
   const [shown, setShown] = useState(PAGE)
@@ -60,11 +77,11 @@ export function Ecosystem() {
     <section id="ecosystem" aria-labelledby="eco-h" className="scroll-mt-24 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2 px-1">
         <h2 id="eco-h" className="font-display text-xl font-bold tracking-[-0.02em] text-white">Explore the ecosystem</h2>
-        <SourceTag kind="snapshot" retrievedAt={ARC_CONTENT.retrievedAt} source="arc.io/ecosystem and docs.arc.io" />
+        <FeedStatus state={state} refreshing={refreshing} onRetry={refresh} />
       </div>
       <p className="px-1 text-sm text-slate-400">
-        The {ARC_CONTENT.partnersListedByArc} partners on{' '}
-        <a href={ARC_CONTENT.sources.ecosystem} target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--a)] underline underline-offset-2">Arc's ecosystem page</a>
+        The {state.content.partnersListedByArc} partners on{' '}
+        <a href={state.content.sources.ecosystem} target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--a)] underline underline-offset-2">Arc's ecosystem page</a>
         , plus the providers Arc's developer docs list. Groups are Arc's own labels. Many partners have no group on Arc's page, so use search to find them.
       </p>
       <div className="relative">

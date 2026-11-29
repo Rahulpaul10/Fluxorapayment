@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
-export type View = 'dashboard' | 'send' | 'receive' | 'swap' | 'bridge' | 'pay' | 'history' | 'settings' | 'asset' | 'analytics' | 'tx' | 'bridges' | 'explore'
+export type View = 'dashboard' | 'send' | 'receive' | 'swap' | 'bridge' | 'pay' | 'history' | 'settings' | 'asset' | 'analytics' | 'tx' | 'bridges' | 'explore' | 'circle' | 'universal' | 'nanopay' | 'agent'
 
 export const VIEW_PATHS: Record<View, string> = {
   dashboard: '/',
@@ -14,6 +14,10 @@ export const VIEW_PATHS: Record<View, string> = {
   asset: '/asset',
   analytics: '/analytics',
   explore: '/explore',
+  circle: '/circle',
+  universal: '/universal',
+  nanopay: '/nanopay',
+  agent: '/agent',
   tx: '/tx',
   bridges: '/bridges',
 }

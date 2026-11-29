@@ -36,7 +36,11 @@
     "test:features": "bun run scripts/test-features.tsx",
     "test:cctp-fees": "bun run scripts/test-cctp-fees.ts",
     "content:refresh": "bun run scripts/refresh-arc-content.ts",
+    "content:feed": "bun run scripts/refresh-arc-content.ts --feed-only",
     "test:explore": "bun run scripts/test-explore.tsx",
+    "test:arc-feed": "bun run scripts/test-arc-feed.ts",
+    "test:hub": "bun run scripts/test-circle-hub.ts",
+    "test:payments": "bun run scripts/test-payments-ui.tsx",
     "test:circle": "bun run scripts/test-circle.ts",
     "test:circle-ui": "bun run scripts/test-circle-ui.tsx"
   },

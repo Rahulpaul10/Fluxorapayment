@@ -1,7 +1,8 @@
 import { ArrowUpRight, BookOpen, Code2, Wrench } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { ARC_CONTENT, type DocLink } from '@/content/arcContent'
-import { SourceTag } from './SourceTag'
+import type { DocLink } from '@/content/arcContent'
+import { useArcContent } from '@/hooks/useArcContent'
+import { FeedStatus } from './FeedStatus'
 
 /** Official starting points that arc.io itself links from its navigation. */
 const OFFICIAL = [
@@ -33,12 +34,13 @@ function Block({ title, icon: Icon, links }: { title: string; icon: LucideIcon; 
 }
 
 export function DeveloperHub() {
-  const d = ARC_CONTENT.docs
+  const { state, refreshing, refresh } = useArcContent()
+  const d = state.content.docs
   return (
     <section id="developers" aria-labelledby="dev-h" className="scroll-mt-24 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2 px-1">
         <h2 id="dev-h" className="font-display text-xl font-bold tracking-[-0.02em] text-white">Developer hub</h2>
-        <SourceTag kind="snapshot" retrievedAt={ARC_CONTENT.retrievedAt} source="docs.arc.io" />
+        <FeedStatus state={state} refreshing={refreshing} onRetry={refresh} />
       </div>
       <ul className="grid gap-2.5 sm:grid-cols-3">
         {OFFICIAL.map((o) => (

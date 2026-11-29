@@ -22,6 +22,7 @@ import { bridgeSteps } from '@/lib/bridgeSteps'
 import { BridgeRoute, BridgeStepper } from '@/components/BridgeFlow'
 import { canResume, errorText, explainTx, failedStep, isRateLimited, rateLimitWaitMs, type StepLike, type TxOutcome, type TxReader } from '@/lib/bridgeErrors'
 import { recordActivity, updateActivity } from '@/lib/activity'
+import { bridgePresets } from '@/lib/universalRoute'
 import { Card, Notice, PageTitle, Row, Segmented, Spinner, TokenIcon } from '@/components/ui'
 import { USDC } from '@/lib/tokens'
 import { ConnectKitButton } from 'connectkit'
@@ -57,13 +58,15 @@ function NetworkPick({ label, value, onChange, exclude }: { label: string; value
   )
 }
 
-export function Bridge({ navigate }: { navigate?: (view: View, search?: string) => void } = {}) {
+export function Bridge({ navigate, params }: { navigate?: (view: View, search?: string) => void; params?: URLSearchParams } = {}) {
   const { address, isConnected, chainId, connector } = useAccount()
   const { switchChainAsync, isPending: switching } = useSwitchChain()
 
-  const [fromId, setFromId] = useState(NETWORKS[1].id) // Ethereum -> Arc by default
-  const [toId, setToId] = useState(NETWORKS[0].id)
-  const [amount, setAmount] = useState('')
+  // Universal Pay (or a link) can open this page with the route and amount filled in; only valid values are used.
+  const [preset] = useState(() => bridgePresets(params))
+  const [fromId, setFromId] = useState(preset.from ?? NETWORKS[1].id) // Ethereum -> Arc by default
+  const [toId, setToId] = useState(preset.to ?? NETWORKS[0].id)
+  const [amount, setAmount] = useState(preset.amount ?? '')
   const [speed, setSpeed] = useState<Speed>('FAST')
   const [recipient, setRecipient] = useState('')
   const [running, setRunning] = useState(false)

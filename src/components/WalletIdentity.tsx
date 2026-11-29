@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import clsx from 'clsx'
 import { QRCodeSVG } from 'qrcode.react'
 import { Copy, QrCode, X } from 'lucide-react'
@@ -54,7 +54,7 @@ function QrDialog({ address, onClose }: { address: string; onClose: () => void }
 }
 
 /** "My Arc Wallet", the short address, Copy and QR. Tapping the address shows it in full. */
-export function WalletIdentity({ address, className }: { address: string; className?: string }) {
+export function WalletIdentity({ address, className, trailing }: { address: string; className?: string; /** Extra control at the right end of the row (the Dashboard's menu button) */ trailing?: ReactNode }) {
   const [full, setFull] = useState(false)
   const [qr, setQr] = useState(false)
   return (
@@ -73,10 +73,10 @@ export function WalletIdentity({ address, className }: { address: string; classN
           {full ? <span className="break-all" data-testid="wallet-address-full">{address}</span> : <span data-testid="wallet-address-short">{shortAddr(address, 6, 4)}</span>}
         </button>
       </div>
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
         <button
           type="button"
-          className="btn-ghost !min-h-[44px] !px-3"
+          className="btn-ghost !min-h-[44px] !min-w-[44px] !px-0 sm:!px-3"
           onClick={() => {
             navigator.clipboard
               .writeText(address)
@@ -85,11 +85,12 @@ export function WalletIdentity({ address, className }: { address: string; classN
           }}
           aria-label="Copy address"
         >
-          <Copy size={15} /> Copy
+          <Copy size={15} /> <span className="hidden sm:inline">Copy</span>
         </button>
-        <button type="button" className="btn-ghost !min-h-[44px] !px-3" onClick={() => setQr(true)} aria-label="Show QR code">
-          <QrCode size={15} /> QR
+        <button type="button" className="btn-ghost !min-h-[44px] !min-w-[44px] !px-0 sm:!px-3" onClick={() => setQr(true)} aria-label="Show QR code">
+          <QrCode size={15} /> <span className="hidden sm:inline">QR</span>
         </button>
+        {trailing}
       </div>
       {qr && <QrDialog address={address} onClose={() => setQr(false)} />}
     </div>

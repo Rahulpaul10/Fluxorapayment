@@ -1,9 +1,15 @@
 /**
- * Builds src/content/arc-content.json from Arc's own public pages. Nothing is typed in by hand: the partner list,
+ * Builds the Arc content feed from Arc's own public pages. Nothing is typed in by hand: the partner list,
  * blog posts and documentation entries are read from arc.io and docs.arc.io, every entry keeps its source link, and
  * the file records when it was read. Run `bun run content:refresh` to update it (the app shows the retrieval date).
+ *
+ * Output: public/arc-content.json is the feed the app fetches every time it opens (a scheduled GitHub job re-runs this
+ * every 30 minutes and commits the file, see .github/workflows/refresh-arc-content.yml). Without --feed-only it also
+ * refreshes src/content/arc-content.json, the copy built into the app as a last resort. The feed is only written if it
+ * passes the same checks the app applies, so a broken page on arc.io can never replace a good feed.
  */
-import { writeFileSync } from 'node:fs'
+import { writeFileSync, existsSync, readFileSync } from 'node:fs'
+import { validateFeed } from '../src/lib/arcFeed'
 
 const SITE = 'https://www.arc.io'
 const DOCS = 'https://docs.arc.io'
@@ -30,7 +36,7 @@ const ecoHtml = await get(`${SITE}/ecosystem`)
 const officialNames = new Set<string>(
   (jsonLd(ecoHtml).find((n) => n['@type'] === 'ItemList')?.itemListElement ?? []).map((i: { name: string }) => unescapeHtml(i.name)),
 )
-const partners: { name: string; description: string; url: string; tags: string[] }[] = []
+const partners: { name: string; description: string; url: string; tags: string[]; logo?: string }[] = []
 for (const part of ecoHtml.split('<div data-check="').slice(1)) {
   const name = part.match(/class="subhead-large u-mb-0">([^<]+)</)?.[1]
   const url = part.match(/<a [^>]*class="u-link-cover[^"]*"[^>]*href="(https?:\/\/[^"]+)"/)?.[1] ?? part.match(/<a [^>]*href="(https?:\/\/[^"]+)"[^>]*class="u-link-cover/)?.[1]
@@ -38,9 +44,11 @@ for (const part of ecoHtml.split('<div data-check="').slice(1)) {
   const description = unescapeHtml(part.match(/<p class="u-hide">([^<]*)<\/p>/)?.[1] ?? '')
   const hidden = part.match(/<div class="u-hide"><div class="w-dyn-list">(.*?)<div fs-list-nest/s)?.[1] ?? ''
   const tags = [...hidden.matchAll(/<div role="listitem"[^>]*>(.*?)<\/div>/gs)].map((m) => unescapeHtml(m[1].replace(/<[^>]+>/g, ' '))).filter(Boolean)
+  // The logo is the one Arc's own ecosystem page shows for this partner (hosted on Arc's asset CDN). Nothing is guessed or fetched from elsewhere.
+  const logo = (part.match(/<img [^>]*src="(https:\/\/cdn\.prod\.website-files\.com\/[^"]+)"[^>]*class="ecosystem-item_logo"/) ?? part.match(/<img [^>]*class="ecosystem-item_logo"[^>]*src="(https:\/\/cdn\.prod\.website-files\.com\/[^"]+)"/))?.[1]?.replace(/&amp;/g, '&')
   const n = unescapeHtml(name)
   if (partners.some((p) => p.name === n)) continue
-  partners.push({ name: n, description, url: url.replace(/&amp;/g, '&').split('?utm_')[0], tags })
+  partners.push({ name: n, description, url: url.replace(/&amp;/g, '&').split('?utm_')[0], tags, ...(logo ? { logo } : {}) })
 }
 // The page's own cards are the complete list. Its structured-data list is shorter (it lags the page), so it is only recorded for reference.
 // Arc's page links a few partners with http://. Use https:// when the site answers on it, otherwise keep Arc's link as published.
@@ -51,6 +59,23 @@ for (const p of partners) {
   if ((s >= 200 && s < 400) || s === 403 || s === 405) p.url = https
   else console.warn(`kept Arc's http link for ${p.name} (https answered ${s})`)
 }
+// A logo is kept only if the address really serves an image; otherwise the partner is saved without one and the app shows a neutral placeholder.
+let logoIndex = 0
+await Promise.all(Array.from({ length: 8 }, async () => {
+  while (logoIndex < partners.length) {
+    const p = partners[logoIndex++]
+    if (!p.logo) continue
+    try {
+      const r = await fetch(p.logo, { headers: UA, signal: AbortSignal.timeout(20_000) })
+      const type = r.headers.get('content-type') ?? ''
+      if (!r.ok || !/^image\//.test(type)) throw new Error(`HTTP ${r.status} ${type}`)
+      await r.arrayBuffer()
+    } catch (e) {
+      console.warn(`dropped the logo of ${p.name}: ${e instanceof Error ? e.message : e}`)
+      delete p.logo
+    }
+  }
+}))
 const listed = partners
 const cardCount = ecoHtml.split('<div data-check="').length - 1
 if (listed.length < cardCount - 3) throw new Error(`parsed ${listed.length} of ${cardCount} partner cards: the page layout changed, check the parser`)
@@ -98,6 +123,14 @@ for (const t of TOOL_PAGES) {
   tools.push({ id: t.id, group: t.group, title, url: `${DOCS}/arc/tools/${t.id}`, providers })
 }
 
+// ---- RPC endpoints, from Arc's own page ----
+const rpcMd = await get(`${DOCS}/arc/references/rpc-endpoints.md`)
+const mainnetBlock = rpcMd.split(/^## /m).find((b) => /^Mainnet endpoints/i.test(b)) ?? ''
+const mainnetProviders = [...mainnetBlock.matchAll(/^\|\s*\*\*([^*|]+?)\*\*\s*\|\s*`(https:\/\/[^`\s]+)`/gm)].map((m) => ({ name: m[1].replace(/\s*\(.*\)\s*$/, '').trim(), url: m[2] }))
+const primary = mainnetBlock.match(/^\|\s*\*\*Primary[^|]*\|\s*`(https:\/\/[^`\s]+)`/m)?.[1]
+const chainId = Number(rpcMd.match(/Chain ID \(Mainnet\)\*\*\s*\|\s*`(\d+)`/)?.[1])
+if (!primary || chainId !== 5042) throw new Error(`could not read Arc mainnet RPC info (primary ${primary}, chain ${chainId}): the docs layout changed`)
+
 const out = {
   retrievedAt: new Date().toISOString(),
   sources: { ecosystem: `${SITE}/ecosystem`, blog: `${SITE}/blog`, docs: `${DOCS}/llms.txt`, home: SITE },
@@ -107,6 +140,17 @@ const out = {
   posts: posts.slice(0, 12),
   docs: sections,
   tools,
+  rpc: { chainId, mainnetPrimary: primary, mainnetProviders },
 }
-writeFileSync(new URL('../src/content/arc-content.json', import.meta.url), JSON.stringify(out, null, 2) + '\n')
-console.log(`partners ${listed.length}/${cardCount} cards (${listed.filter((p) => p.tags.length).length} with Arc's own tags), posts ${out.posts.length} (newest ${out.posts[0]?.publishedAt.slice(0, 10)}), docs ${Object.values(sections).flat().length} links all 200, tool providers ${tools.reduce((n, t) => n + t.providers.length, 0)}`)
+// Same checks as the app: a feed that would be refused on the device is never published.
+validateFeed(out)
+if (out.partners.length < 60 || out.posts.length < 3) throw new Error(`the feed looks incomplete (${out.partners.length} partners, ${out.posts.length} posts): not published`)
+const json = JSON.stringify(out, null, 2) + '\n'
+// Keep the old file untouched when nothing but the retrieval time changed, so the scheduled job does not commit noise.
+const feedPath = new URL('../public/arc-content.json', import.meta.url)
+const strip = (t: string) => t.replace(/"retrievedAt": "[^"]+"/, '')
+const unchanged = existsSync(feedPath) && strip(readFileSync(feedPath, 'utf8')) === strip(json)
+if (!unchanged) writeFileSync(feedPath, json)
+if (!process.argv.includes('--feed-only')) writeFileSync(new URL('../src/content/arc-content.json', import.meta.url), json)
+console.log(unchanged ? 'feed unchanged (content identical to the published file)' : 'feed written to public/arc-content.json')
+console.log(`partners ${listed.length}/${cardCount} cards (${listed.filter((p) => p.tags.length).length} with Arc's own tags, ${listed.filter((p) => p.logo).length} with logos), posts ${out.posts.length} (newest ${out.posts[0]?.publishedAt.slice(0, 10)}), docs ${Object.values(sections).flat().length} links all 200, tool providers ${tools.reduce((n, t) => n + t.providers.length, 0)}`)

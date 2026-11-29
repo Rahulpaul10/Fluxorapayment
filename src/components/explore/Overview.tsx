@@ -1,20 +1,21 @@
 import { ArrowUpRight, Gauge, Layers, ShieldCheck, Sparkles, Timer, Wallet } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { ARC_CONTENT } from '@/content/arcContent'
-import { SourceTag } from './SourceTag'
+import { useArcContent } from '@/hooks/useArcContent'
+import { FeedStatus } from './FeedStatus'
 
 const ICONS: LucideIcon[] = [Wallet, Gauge, Timer, Layers, ShieldCheck, Sparkles]
 
 /** "What is Arc?" in Arc's own words: every sentence below is a description published in Arc's documentation, with its link. */
 export function Overview() {
-  const docs = ARC_CONTENT.docs.overview
+  const { state, refreshing, refresh } = useArcContent()
+  const docs = state.content.docs.overview
   const [lead, ...rest] = docs
   if (!lead) return null
   return (
     <section id="overview" aria-labelledby="ov-h" className="scroll-mt-24 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2 px-1">
         <h2 id="ov-h" className="font-display text-xl font-bold tracking-[-0.02em] text-white">What is Arc?</h2>
-        <SourceTag kind="snapshot" retrievedAt={ARC_CONTENT.retrievedAt} source="docs.arc.io" />
+        <FeedStatus state={state} refreshing={refreshing} onRetry={refresh} />
       </div>
       <figure className="surface-hero rounded-3xl p-5">
         <blockquote className="text-pretty font-display text-lg font-semibold leading-snug text-white sm:text-xl">{lead.summary}</blockquote>

@@ -11,8 +11,14 @@ Built with [Arc Studio](https://studio.arc.io)
 | Feature | Status |
 | --- | --- |
 | Wallet connection (MetaMask, WalletConnect with a project id), network switching, RPC status | Live |
-| Explore Arc (the home page until a wallet connects, and /explore): what Arc is, live network status and block, the ecosystem partners Arc lists, developer docs, and the latest Arc blog posts. Live data is labelled Live; saved copies show where they came from and when | Live network data plus a saved copy of Arc's own pages (`bun run content:refresh`) |
-| Dashboard: total balance, wallet identity with Copy and QR, asset cards with Send, Swap and Bridge shortcuts, Arc Network status (block, gas token), Gas Insight from your real receipts, activity timeline, Explore Arc links | Live, real chain data |
+| Explore Arc (the home page until a wallet connects, and /explore): what Arc is, live network status and block, the ecosystem partners Arc lists, developer docs, and the latest Arc blog posts. Everything is labelled Live, Cached or Built-in copy, with the time it was last received. Posts, docs and partners refresh every time the page opens (at most once per 5 minutes) from a feed file (`public/arc-content.json`) that you regenerate from Arc's own sites with `bun run content:feed`; developer releases come straight from GitHub | Live network data and a feed of Arc's own pages that is refreshed when you regenerate and publish it. If the feed is unreachable the last good copy stays, marked Cached |
+| Circle integrations (/circle): cards for Arc, USDC, CCTP, Gateway, Paymaster, NanoPayments and Agent Payments with what each does, how FLUXORA uses it and an honest status (Live, Testnet, Not applicable, Needs credentials, Not integrated yet) | Arc, USDC and CCTP are Live; Paymaster is not applicable on Arc; Gateway, Circle's NanoPayments and Circle's agent products are not integrated |
+| Universal Pay (/universal): pick a saved merchant and an amount, see the route, bridge USDC to Arc with CCTP when needed (a separate transaction), then pay the merchant on Arc (a second transaction) and get a checked receipt | Real balances, Circle's fee service and Arc receipts. Needs your wallet signature for each step |
+| NanoPay (/nanopay): FLUXORA's own small-value USDC payments (units x price) to a saved merchant, with the real fee shown. Not Circle's Gateway Nanopayments | Real USDC transfers on Arc |
+| Agent Pay (/agent): the Fluxora Local Payment Assistant reads an instruction such as "Pay Acme $2.50 for API usage", checks it against your saved merchants and your limit, and waits for your approval. Not a Circle Agent Wallet or AI agent | Runs in your browser; nothing is sent without your approval and wallet confirmation |
+| Payment details on the transaction page: payment ID (only when FluxoraPay emitted one), amount, source and destination chain, CCTP status, status, time, merchant, and a receipt check | Read from the chain, Circle's message service and what this app recorded |
+| Address book: optional merchant label per saved address | Stored in this browser |
+| Dashboard: total balance, wallet identity with Copy and QR, asset cards with Send, Swap and Bridge shortcuts, Arc Network status (block, gas token), Gas Insight from your real receipts, activity timeline, Explore Arc links, and a three-dot menu in the wallet header that opens Universal Pay, NanoPay, Agent Pay, Circle Integrations, Transaction History and Settings | Live, real chain data |
 | Transaction details, Bridge history (CCTP, verified against Circle and the destination chain), Analytics, Address book, History filters, Onchain details switch (Settings) | Live, real chain data |
 | Asset page: balance, USD value, contract address, token activity, Arc Explorer link | Live, real chain data |
 | Send USDC and supported tokens with address and amount validation, preview, wallet signing, receipt tracking | Live |
@@ -49,8 +55,12 @@ bun run test:send           # Send gas reserve: Max, near-full-balance and insuf
 bun run test:account        # wallet account consistency: shown account, transaction sender and wallet account must match (no network)
 bun run test:bridge         # bridge fee math, failure explanations, Retry gate and CCTP configuration (reads Arc)
 bun run test:bridge-ui      # the Bridge page with a stand-in for Circle's kit: small amounts, failures, Retry
-bun run content:refresh    # re-read Arc's ecosystem page, blog and docs into src/content/arc-content.json (needs internet)
+bun run content:refresh    # read Arc's ecosystem page, blog and docs into the feed (public/arc-content.json) and the built-in copy (needs internet)
+bun run content:feed       # the same, feed only (writes public/arc-content.json)
+bun run test:arc-feed      # the feed's checks, refresh policy and fallbacks, plus Arc's real GitHub releases
 bun run test:explore       # Explore Arc: saved content vs Arc's live pages, the page with and without a wallet
+bun run test:hub           # Circle hub statuses, merchant label, NanoPay cost, assistant parser, Universal Pay routing, receipt checks
+bun run test:payments      # the hub, Universal Pay, NanoPay, Agent Pay and payment details in the app, with a fake wallet that only records requests
 bun run test:circle        # Circle's docs, the bridge kit and Arc agree (CCTP V2 contracts, domains, USDC, compliance reads); read only
 bun run test:circle-ui     # USDC blocklist check and delivery verification in the real pages (fake wallet, nothing sent)
 bun run test:cctp-fees     # Arc to Ethereum quote flow checked against Circle's fee service (read only, sends nothing)
@@ -73,6 +83,7 @@ All public. Full list and meaning in [`.env.example`](.env.example) and [`docs/C
 - `VITE_ARC_RPC_URL`, `VITE_ARC_EXPLORER_URL`, `VITE_RPC_URL_<chainId>`, `VITE_EXPLORER_URL_<chainId>` (optional) network overrides
 - `VITE_FLUXORA_TOKEN_ADDRESS`, `VITE_FLUXORA_PAYMENTS_ADDRESS` set after you deploy
 - `VITE_FLUXORA_DEPLOY_BLOCK` (optional)
+- `VITE_ARC_CONTENT_URL` (optional) where the Arc content feed is published. Empty uses `public/arc-content.json` in this project's GitHub repository (raw.githubusercontent.com), then the copy deployed with the site. The file is refreshed by running `bun run content:feed` (needs internet) and committing the result; no scheduled job is included in this repository
 - `VITE_FLUXORA_PAY_ADDRESS` (optional) your own FluxoraPay payment contract on Arc mainnet. When set, Send pays USDC through it; when empty, Send makes a plain USDC transfer
 
 ## Documentation

@@ -2,9 +2,10 @@ import clsx from 'clsx'
 import { ExternalLink, Radio } from 'lucide-react'
 import { useRpcHealth, type RpcStatus } from '@/hooks/useRpcHealth'
 import { ARC_CHAIN_ID, HOME_NETWORK } from '@/config/networks'
-import { ARC_CONTENT } from '@/content/arcContent'
+import { useArcContent } from '@/hooks/useArcContent'
 import { CopyButton } from '@/components/ui'
 import { SourceTag } from './SourceTag'
+import { FeedStatus } from './FeedStatus'
 
 const STATUS: Record<RpcStatus, { dot: string; label: string }> = {
   checking: { dot: 'bg-slate-400', label: 'Checking' },
@@ -31,6 +32,9 @@ function Item({ label, tag, children, testId }: { label: string; tag: React.Reac
 
 export function NetworkInfo() {
   const h = useRpcHealth()
+  const { state, refreshing, refresh } = useArcContent()
+  // Arc's documented public endpoint, from the feed; the constant is only the fallback when the feed has no RPC section
+  const publicRpc = state.content.rpc?.mainnetPrimary ?? OFFICIAL_MAINNET_RPC
   const s = STATUS[h.status]
   const idOk = h.servedChain === ARC_CHAIN_ID
   return (
@@ -57,13 +61,13 @@ export function NetworkInfo() {
           <span className="break-all font-mono text-sm">{h.host || '—'}</span>
           <span className="ml-2 text-xs font-normal text-slate-400">{h.latency !== undefined ? `${h.latency} ms` : ''}{h.custom ? ' · custom endpoint' : ''}</span>
         </Item>
-        <Item label="Arc's public RPC" tag={<SourceTag kind="snapshot" retrievedAt={ARC_CONTENT.retrievedAt} source="docs.arc.io" />}>
-          <span className="inline-flex max-w-full items-center gap-1.5"><span className="break-all font-mono text-sm">{OFFICIAL_MAINNET_RPC}</span><CopyButton value={OFFICIAL_MAINNET_RPC} label="Copy RPC URL" /></span>
+        <Item label="Arc's public RPC" tag={<FeedStatus state={state} refreshing={refreshing} onRetry={refresh} />}>
+          <span className="inline-flex max-w-full items-center gap-1.5"><span className="break-all font-mono text-sm" data-testid="official-rpc">{publicRpc}</span><CopyButton value={publicRpc} label="Copy RPC URL" /></span>
         </Item>
       </dl>
       <div className="flex flex-wrap gap-2">
         <a href={HOME_NETWORK.explorerUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost !min-h-[44px] gap-1.5 text-sm"><ExternalLink size={15} aria-hidden="true" /> Arc Explorer</a>
-        {ARC_CONTENT.docs.network.slice(0, 3).map((d) => (
+        {state.content.docs.network.slice(0, 3).map((d) => (
           <a key={d.url} href={d.url} target="_blank" rel="noopener noreferrer" className="btn-ghost !min-h-[44px] gap-1.5 text-sm"><ExternalLink size={15} aria-hidden="true" /> {d.title}</a>
         ))}
       </div>
