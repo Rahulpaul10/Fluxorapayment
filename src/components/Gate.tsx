@@ -8,7 +8,7 @@ import { CONTRACT_DEFINITIONS, type ContractName } from '@/config/contracts'
 import { Card, Notice } from './ui'
 import { LogoMark } from './Logo'
 
-/** Wallet connection interface: MetaMask connects directly, everything else goes through the wallet modal. */
+/** Wallet picker (MetaMask and WalletConnect tiles). Not rendered in the app any more: the header button is the only connect entry point. Kept for scripts/test-connect.tsx. */
 export function ConnectPanel() {
   const { metamask, metamaskInstalled, mobile, openInMetaMaskApp, connectWith, connecting, error, clearError } = useConnectWallet()
   return (
@@ -77,15 +77,14 @@ export function ArcGate({ children, feature }: { children: ReactNode; feature: s
 
   if (!isConnected) {
     return (
-      <Card className="space-y-5 py-8">
-        <div className="flex flex-col items-center gap-3 text-center">
-          <LogoMark size={64} tile />
+      <Card className="py-6">
+        <div className="flex items-center gap-3">
+          <LogoMark size={40} tile />
           <div>
-            <h2 className="font-display text-xl font-semibold">Connect your wallet</h2>
-            <p className="mt-1 text-sm text-slate-400">Connect a wallet to use {feature}.</p>
+            <h2 className="font-display text-base font-semibold text-white">Connect your wallet</h2>
+            <p className="text-sm text-slate-300">Use the Connect wallet button in the top right corner to use {feature}.</p>
           </div>
         </div>
-        <ConnectPanel />
       </Card>
     )
   }

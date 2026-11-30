@@ -29,7 +29,7 @@ Built with [Arc Studio](https://studio.arc.io)
 | Pay: payment links and QR codes | Live |
 | Pay: onchain requests and receipts | Needs your deployment ("Contract Not Deployed" until then) |
 | History with search and filters | Live; scans recent Arc blocks, "Load older" goes further back |
-| Settings (gear in the top bar): your FluxoraPay contract name, address, explorer link and live onchain status | Live; shows "not set" until `VITE_FLUXORA_PAY_ADDRESS` is configured |
+| Settings (in the main menu): wallet connection (connected wallet, switch to Arc, disconnect, reconnect automatically on or off), live network status and supported networks, light or dark theme, security notes with a clear-saved-data option, your FluxoraPay contract name, address and live onchain status, address book and onchain details | Live; the contract shows "not set" until `VITE_FLUXORA_PAY_ADDRESS` is configured |
 
 Mainnet moves real funds and transactions cannot be reversed. Nothing in this project is simulated or faked.
 

@@ -1,7 +1,6 @@
-import { ArrowRight, ShieldAlert } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { useAccount } from 'wagmi'
 import type { View } from '@/lib/router'
-import { ConnectPanel } from '@/components/Gate'
 import { Overview } from '@/components/explore/Overview'
 import { NetworkInfo } from '@/components/explore/NetworkInfo'
 import { Ecosystem } from '@/components/explore/Ecosystem'
@@ -46,15 +45,6 @@ export function Explore({ navigate }: { navigate: (v: View, search?: string) => 
           </div>
         </div>
       </section>
-
-      {!isConnected && (
-        <section className="glass rounded-3xl p-4 sm:p-5" aria-label="Connect a wallet">
-          <h2 className="font-display text-lg font-semibold text-white">Connect to use your wallet</h2>
-          <p className="mb-3 mt-1 text-sm text-slate-400">Send, receive, swap and bridge USDC on Arc with real balances and real transactions. Your keys never leave your wallet.</p>
-          <ConnectPanel />
-          <p className="mt-3 flex items-start gap-2 text-xs text-slate-400"><ShieldAlert size={14} className="mt-0.5 shrink-0 text-amber-300" aria-hidden="true" /> Arc mainnet moves real funds. Transactions cannot be reversed.</p>
-        </section>
-      )}
 
       <nav aria-label="Sections of this page" className="-mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
         {SECTIONS.map((s) => (

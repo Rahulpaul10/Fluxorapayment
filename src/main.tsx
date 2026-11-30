@@ -36,6 +36,7 @@ async function bootstrap() {
     import('./App'),
   ])
   installShareSync()
+  const { readAutoReconnect } = await import('./lib/preferences')
 
   const queryClient = new QueryClient({
     defaultOptions: {
@@ -45,7 +46,7 @@ async function bootstrap() {
 
   createRoot(document.getElementById('root') as HTMLElement).render(
     <StrictMode>
-      <WagmiProvider config={config}>
+      <WagmiProvider config={config} reconnectOnMount={readAutoReconnect()}>
         <QueryClientProvider client={queryClient}>
           <ConnectKitProvider
             theme="midnight"

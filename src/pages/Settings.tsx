@@ -12,6 +12,10 @@ import { ARC_TOKEN_MESSENGER, MESSAGE_TRANSMITTER_V2, CCTP_DOMAINS } from '@/lib
 import { setOnchainDetails, useOnchainDetails } from '@/lib/onchainMode'
 import { formatGwei } from 'viem'
 import { AddressBookManager } from '@/components/AddressBookParts'
+import { WalletSettings } from '@/components/settings/WalletSettings'
+import { NetworkSettings } from '@/components/settings/NetworkSettings'
+import { AppearanceSettings } from '@/components/settings/AppearanceSettings'
+import { SecuritySettings } from '@/components/settings/SecuritySettings'
 import { Card, CopyButton, ExplorerLink, Notice, PageTitle, Row, Spinner } from '@/components/ui'
 
 /** The contract name shown to people. It is the Solidity contract in contracts/FluxoraPay.sol. */
@@ -48,8 +52,13 @@ export function Settings({ navigate }: { navigate: (view: View, search?: string)
 
   return (
     <>
-      <PageTitle title="Settings" subtitle="The contracts this app uses, read live from Arc mainnet." />
+      <PageTitle title="Settings" subtitle="Your wallet, the network, how FLUXORA looks and what it keeps on this device." />
       <div className="mx-auto max-w-xl space-y-5">
+        <WalletSettings />
+        <NetworkSettings />
+        <AppearanceSettings />
+        <SecuritySettings />
+
         <Card className="space-y-4">
           <div>
             <p className="label">Payment contract</p>
