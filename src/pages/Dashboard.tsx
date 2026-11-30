@@ -14,7 +14,6 @@ import { AssetCard } from '@/components/AssetCard'
 import { ArcNetworkCard, GasInsight } from '@/components/ArcStatusCards'
 import { ActivityTimeline } from '@/components/ActivityTimeline'
 import { ExploreArc } from '@/components/ExploreArc'
-import { DashboardMenu } from '@/components/DashboardMenu'
 import { ARC_CHAIN_ID, explorerAddress } from '@/config/networks'
 
 const ACTIONS: { view: View; label: string; icon: typeof ArrowUpRight }[] = [
@@ -51,7 +50,7 @@ export function Dashboard({ navigate }: { navigate: (v: View, search?: string) =
 
       {/* The balance is the one dominant object: wallet identity above it, nothing between it and the actions below */}
       <section className="surface-hero soft-glow rounded-3xl p-4 sm:p-5" aria-label="Wallet balance">
-        <WalletIdentity address={address} trailing={<DashboardMenu navigate={navigate} />} />
+        <WalletIdentity address={address} />
         <div className="mt-5 pb-1 text-center">
           <p className="label">Total balance</p>
           <p className="mt-1.5 break-words font-display text-5xl font-bold tracking-[-0.04em] text-white tabular sm:text-6xl" data-testid="total-balance">

@@ -120,6 +120,8 @@ html[data-mode='light'] .surface-hero { background: linear-gradient(160deg, rgb(
 @keyframes fxPulse { 0%, 100% { opacity: 0.65; transform: scale(0.96); } 50% { opacity: 1; transform: scale(1); } }
 
 .tabular { font-variant-numeric: tabular-nums; }
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
 
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-thumb { background: rgb(var(--fg) / 0.16); border-radius: 8px; }

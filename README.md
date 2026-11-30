@@ -10,6 +10,7 @@ Built with [Arc Studio](https://studio.arc.io)
 
 | Feature | Status |
 | --- | --- |
+| Main menu: Dashboard, Send, Receive, Swap, Bridge, Activity, Payments and Settings, plus Explore Arc, Circle, Analytics and Bridge history. A sidebar on desktop and a compact bottom bar on phones. Payments opens Pay, Universal Pay, NanoPay and Agent Pay from a tab strip | Live |
 | Wallet connection (MetaMask, WalletConnect with a project id), network switching, RPC status | Live |
 | Explore Arc (the home page until a wallet connects, and /explore): what Arc is, live network status and block, the ecosystem partners Arc lists, developer docs, and the latest Arc blog posts. Everything is labelled Live, Cached or Built-in copy, with the time it was last received. Posts, docs and partners refresh every time the page opens (at most once per 5 minutes) from a feed file (`public/arc-content.json`) that you regenerate from Arc's own sites with `bun run content:feed`; developer releases come straight from GitHub | Live network data and a feed of Arc's own pages that is refreshed when you regenerate and publish it. If the feed is unreachable the last good copy stays, marked Cached |
 | Circle integrations (/circle): cards for Arc, USDC, CCTP, Gateway, Paymaster, NanoPayments and Agent Payments with what each does, how FLUXORA uses it and an honest status (Live, Testnet, Not applicable, Needs credentials, Not integrated yet) | Arc, USDC and CCTP are Live; Paymaster is not applicable on Arc; Gateway, Circle's NanoPayments and Circle's agent products are not integrated |

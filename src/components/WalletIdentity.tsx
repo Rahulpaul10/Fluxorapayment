@@ -54,7 +54,7 @@ function QrDialog({ address, onClose }: { address: string; onClose: () => void }
 }
 
 /** "My Arc Wallet", the short address, Copy and QR. Tapping the address shows it in full. */
-export function WalletIdentity({ address, className, trailing }: { address: string; className?: string; /** Extra control at the right end of the row (the Dashboard's menu button) */ trailing?: ReactNode }) {
+export function WalletIdentity({ address, className, trailing }: { address: string; className?: string; /** Extra control at the right end of the row (an optional control) */ trailing?: ReactNode }) {
   const [full, setFull] = useState(false)
   const [qr, setQr] = useState(false)
   return (

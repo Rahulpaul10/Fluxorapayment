@@ -141,41 +141,32 @@ console.log('Circle integrations hub')
   check(/Testnet and Needs credentials are not used today/.test(text()), 'the page says which statuses are not in use today and why')
 }
 
-/* ===== 2. The Dashboard: no Universal USDC Payments section, a three-dot menu instead ===== */
-console.log('Dashboard menu')
+/* ===== 2. The Dashboard: no Universal USDC Payments section, a main navigation menu instead ===== */
+console.log('Main navigation')
 {
   go('/')
-  check(await waitFor(() => text().includes('Total balance') && Boolean(q('[data-testid="dashboard-menu-button"]'))), 'the dashboard has the three-dot menu button')
+  check(await waitFor(() => text().includes('Total balance') && Boolean(q('[data-testid="sidebar-nav"]'))), 'the dashboard has the main menu')
   check(!q('[data-testid="universal-card"]') && !text().includes('Universal USDC Payments') && !text().includes('Try Universal Pay') && !text().includes('Move, pay, and settle USDC across the Circle ecosystem.'), 'the Universal USDC Payments section is gone from the Dashboard')
   check(!qa('main a, main button').some((b) => ['NanoPay', 'Agent Pay', 'Circle integrations'].includes((b.textContent ?? '').trim())), 'and so are its NanoPay, Agent Pay and Circle integrations links')
   check(['Send', 'Receive', 'Swap', 'Bridge'].every((l) => qa('button').some((b) => (b.textContent ?? '').trim() === l)), 'Send, Receive, Swap and Bridge are still there')
-  const btn = q('[data-testid="dashboard-menu-button"]') as HTMLButtonElement
-  check(btn.getAttribute('aria-label') === 'More options' && btn.getAttribute('aria-haspopup') === 'menu' && btn.getAttribute('aria-expanded') === 'false' && btn.querySelector('svg') !== null, 'it is an icon button with an accessible name')
-  check(Boolean(btn.closest('[aria-label="Wallet balance"]')) && Boolean(q('[data-testid="wallet-address-short"]')) && Boolean(q('button[aria-label="Copy address"]')) && Boolean(q('button[aria-label="Show QR code"]')), 'it sits in the wallet header next to the address, Copy and QR, which are all still there')
-  btn.click()
-  check(await waitFor(() => Boolean(q('[data-testid="dashboard-menu"]'))) && btn.getAttribute('aria-expanded') === 'true', 'tapping it opens the menu')
-  const items = qa('[data-testid="menu-item"]').map((i) => `${i.getAttribute('data-view')}:${(i.textContent ?? '').split(/(?=[A-Z][a-z])/)[0].trim()}`)
-  const labels = qa('[data-testid="menu-item"]').map((i) => i.querySelector('span span')?.textContent ?? '')
-  check(JSON.stringify(labels) === JSON.stringify(['Universal Pay', 'NanoPay', 'Agent Pay', 'Circle Integrations', 'Transaction History', 'Settings']), 'it lists Universal Pay, NanoPay, Agent Pay, Circle Integrations, Transaction History and Settings', items.join(' | '))
-  check(document.activeElement === q('[data-testid="menu-item"]'), 'focus moves into the menu')
-  document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
-  check(await waitFor(() => !q('[data-testid="dashboard-menu"]')) && document.activeElement === btn, 'Escape closes it and returns focus to the button')
-  btn.click()
-  await waitFor(() => Boolean(q('[data-testid="dashboard-menu"]')))
-  ;(q('[data-testid="dashboard-menu-backdrop"]') as HTMLElement).click()
-  check(await waitFor(() => !q('[data-testid="dashboard-menu"]')), 'a tap outside closes it')
-  btn.click()
-  await waitFor(() => Boolean(q('[data-testid="dashboard-menu"]')))
-  ;(q('[data-testid="dashboard-menu"]') as HTMLElement).click()
-  check(Boolean(q('[data-testid="dashboard-menu"]')), 'a tap inside the menu panel does not close it')
-  const routes: Record<string, string> = { universal: '/universal', nanopay: '/nanopay', agent: '/agent', circle: '/circle', history: '/history', settings: '/settings' }
+  check(!q('[data-testid="dashboard-menu-button"]') && !q('button[aria-label="More options"]'), 'the three-dot menu is gone')
+  check(Boolean(q('[data-testid="wallet-address-short"]')) && Boolean(q('button[aria-label="Copy address"]')) && Boolean(q('button[aria-label="Show QR code"]')), 'the wallet header keeps the address, Copy and QR')
+  const main = qa('[data-testid="sidebar-nav"] [data-testid="nav-item"]').slice(0, 8).map((i) => i.textContent ?? '')
+  check(JSON.stringify(main) === JSON.stringify(['Dashboard', 'Send', 'Receive', 'Swap', 'Bridge', 'Activity', 'Payments', 'Settings']), 'the main menu lists Dashboard, Send, Receive, Swap, Bridge, Activity, Payments, Settings', main.join(' | '))
+  check(Boolean(q('[data-testid="mobile-nav"]')) && qa('[data-testid="mobile-nav"] [data-testid="nav-item"]').length === 12, 'the phone menu carries the same items plus the four more pages')
+  const routes: Record<string, string> = { dashboard: '/', send: '/send', receive: '/receive', swap: '/swap', bridge: '/bridge', history: '/history', pay: '/pay', settings: '/settings', explore: '/explore', circle: '/circle', analytics: '/analytics', bridges: '/bridges' }
   for (const [view, path] of Object.entries(routes)) {
     go('/')
-    await waitFor(() => Boolean(q('[data-testid="dashboard-menu-button"]')))
-    ;(q('[data-testid="dashboard-menu-button"]') as HTMLButtonElement).click()
-    await waitFor(() => Boolean(q('[data-testid="dashboard-menu"]')))
-    ;(q(`[data-testid="menu-item"][data-view="${view}"]`) as HTMLButtonElement).click()
-    check(await waitFor(() => window.location.pathname === path) && !q('[data-testid="dashboard-menu"]'), `${view}: opens ${path} and closes the menu`)
+    await waitFor(() => Boolean(q('[data-testid="sidebar-nav"]')))
+    ;(q(`[data-testid="sidebar-nav"] [data-testid="nav-item"][data-view="${view}"]`) as HTMLButtonElement).click()
+    check(await waitFor(() => window.location.pathname === path), `${view}: opens ${path}`)
+  }
+  for (const [view, path] of Object.entries({ universal: '/universal', nanopay: '/nanopay', agent: '/agent' })) {
+    go('/pay')
+    await waitFor(() => Boolean(q('[data-testid="payments-tabs"]')))
+    ;(q(`[data-testid="payments-tabs"] [data-view="${view}"]`) as HTMLButtonElement).click()
+    check(await waitFor(() => window.location.pathname === path), `Payments tab ${view}: opens ${path}`)
+    check(q('[data-testid="sidebar-nav"] [data-view="pay"]')?.getAttribute('aria-current') === 'page', `and Payments stays highlighted on ${path}`)
   }
 }
 
