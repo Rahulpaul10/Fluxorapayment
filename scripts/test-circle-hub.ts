@@ -26,10 +26,10 @@ const book = [entry('Acme', 1, 'API usage'), entry('Acme Cloud', 2), entry('Pixe
 console.log('Integrations: honest statuses')
 {
   const by = Object.fromEntries(INTEGRATIONS.map((i) => [i.id, i]))
-  check(INTEGRATIONS.length === 7 && ['arc', 'usdc', 'cctp', 'gateway', 'paymaster', 'nanopayments', 'agent'].every((id) => by[id]), 'seven integrations')
+  check(INTEGRATIONS.length === 6 && ['arc', 'usdc', 'cctp', 'paymaster', 'nanopayments', 'agent'].every((id) => by[id]) && !by.gateway, 'six integrations, no Gateway')
   check(INTEGRATIONS.filter((i) => i.status === 'live').map((i) => i.id).join() === 'arc,usdc,cctp', 'only Arc, USDC and CCTP are Live')
   check(by.paymaster.status === 'not-applicable' && by.paymaster.statusNote === 'Not applicable on Arc — Arc uses USDC for gas.', 'Paymaster: Not applicable on Arc')
-  check(['gateway', 'nanopayments', 'agent'].every((id) => by[id].status === 'not-integrated'), 'unbuilt integrations are not Live')
+  check(['nanopayments', 'agent'].every((id) => by[id].status === 'not-integrated'), 'NanoPayments and Agent Payments are not Live')
   check(Object.keys(STATUS_LABEL).length === 5 && STATUS_LABEL.testnet === 'Testnet' && STATUS_LABEL['needs-credentials'] === 'Needs credentials', 'all five status labels exist')
   check(INTEGRATIONS.every((i) => i.does.length > 20 && i.usage.length > 20 && i.statusNote.length > 10 && i.docs.url.startsWith('https://')), 'every card has what it does, how FLUXORA uses it and a status')
   const bad: string[] = []

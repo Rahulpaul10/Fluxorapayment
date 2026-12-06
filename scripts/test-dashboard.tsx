@@ -100,7 +100,7 @@ await sleep(100)
 check(q('[role="dialog"]') === null, 'the dialog closes')
 
 console.log('Balance and assets (real balances)')
-check(/^\$[\d,]+\.\d{2}$/.test(q('[data-testid="total-balance"]')?.textContent ?? ''), 'total balance is a real dollar amount', q('[data-testid="total-balance"]')?.textContent ?? '')
+check(await waitFor(() => /^\$[\d,]+\.\d{2}$/.test(q('[data-testid="total-balance"]')?.textContent ?? '')), 'total balance is a real dollar amount', q('[data-testid="total-balance"]')?.textContent ?? '')
 const cards = qa('[data-testid="asset-card"]')
 check(cards.length === ARC_TOKENS.length, `one card per configured token (${ARC_TOKENS.length})`, String(cards.length))
 const names = ['USD Coin', 'Euro Coin', 'Wrapped Ether', 'Circle Wrapped Bitcoin']
@@ -112,7 +112,7 @@ check(bridgeChips.length === 1 && (bridgeChips[0].textContent ?? '').includes('U
 check(cards.every((c) => button('Send', c) !== undefined && button('Swap', c) !== undefined), 'every card has Send and Swap')
 
 console.log('Quick actions')
-const quick = ['Send', 'Receive', 'Swap', 'Bridge'].map((l) => qa('div.grid > button').find((b) => b.textContent === l))
+const quick = ['Send', 'Receive', 'Swap', 'Bridge'].map((l) => qa('section[aria-label="Quick actions"] button').find((b) => b.textContent?.trim() === l))
 check(quick.every(Boolean), 'Send, Receive, Swap and Bridge are all there')
 
 console.log('Arc Network and Gas Insight (real data)')
@@ -159,15 +159,22 @@ console.log('Timeline component, rendered with sample rows (a component test: th
   check([...host.querySelectorAll('a')].every((a) => (a.textContent ?? '').includes('View on Arc Explorer') && /\/tx\/0x[0-9a-f]{64}$/.test((a as HTMLAnchorElement).href)), 'each links to its transaction on the Arc explorer')
 }
 
-console.log('Explore Arc (real destinations only)')
-check(['Stablecoin Finance', 'Payments', 'DeFi', 'Onchain Apps'].every((t) => text().includes(t)), 'the four Explore Arc cards are there')
-const hrefs = qa('section[aria-labelledby="explore-arc"] a').map((a) => (a as HTMLAnchorElement).href)
-check(hrefs.length === 3 && hrefs.every((h) => h.startsWith('https://docs.arc.io/')), 'the external cards open official Arc docs', hrefs.join(' '))
-check(qa('section[aria-labelledby="explore-arc"] a').every((a) => a.getAttribute('rel')?.includes('noopener') && a.getAttribute('target') === '_blank'), 'external links open safely in a new tab')
-check(button('Payments', q('section[aria-labelledby="explore-arc"]') as ParentNode) !== undefined, 'Payments opens this app\'s own Pay page')
+console.log('Powered by Circle (real buttons only)')
+const feats = qa('[data-testid="circle-feature"]') as HTMLElement[]
+const feat = (id: string) => feats.find((f) => f.id === `feature-${id}`)
+check(text().includes('Powered by Circle') && feats.length === 3, 'three Circle feature cards (the ones that work)', String(feats.length))
+check(['Cross-chain transfer (CCTP)', 'StableFX', 'Faucet'].every((t) => feats.some((f) => (f.querySelector('h3')?.textContent ?? '') === t)), 'CCTP, StableFX and Faucet are listed, and there is no Gateway card')
+check(!feat('gateway') && !feats.some((f) => (f.textContent ?? '').includes('Gateway')) && !feat('wallets') && !feat('contracts') && !text().includes('Coming soon') && feats.every((f) => f.getAttribute('data-status') === 'live'), 'features that do not work are hidden: no Coming soon badge, no disabled placeholder')
+check(['cctp', 'stablefx', 'faucet'].every((id) => { const f = feat(id); const b = f?.querySelector('button'); return f?.getAttribute('data-status') === 'live' && !/Coming soon/.test(f.textContent ?? '') && b?.disabled === false }), 'features that work have an enabled button once a wallet is connected')
+check(['Transfer', 'Swap USDC to EURC', 'Get test funds'].every((l, i) => (feat(['cctp', 'stablefx', 'faucet'][i])?.querySelector('button')?.textContent ?? '').includes(l)), 'the buttons read Transfer, Swap USDC to EURC and Get test funds')
+;(feat('stablefx')?.querySelector('button') as HTMLButtonElement).click()
+check(await waitFor(() => window.location.pathname === '/swap'), 'Swap USDC to EURC opens Swap', window.location.pathname)
+go('/')
+await waitFor(() => qa('[data-testid="asset-card"]').length > 0)
+check(!qa('aside nav button').some((b) => b.textContent?.trim() === 'Circle' || b.textContent?.trim() === 'Gateway'), 'there is no generic Circle menu item and no Gateway menu item')
 
 console.log('Asset page')
-const usdcCard = cards.find((c) => (c.textContent ?? '').includes('USDC') && (c.textContent ?? '').includes('USD Coin')) as HTMLElement
+const usdcCard = qa('[data-testid="asset-card"]').find((c) => (c.textContent ?? '').includes('USDC') && (c.textContent ?? '').includes('USD Coin')) as HTMLElement
 ;(usdcCard.querySelector('button[aria-label^="USD Coin"]') as HTMLButtonElement).click()
 await waitFor(() => window.location.pathname === '/asset')
 check(window.location.pathname === '/asset' && window.location.search === '?token=USDC', 'tapping an asset opens its page', window.location.pathname + window.location.search)

@@ -117,16 +117,14 @@ await waitFor(() => text().includes('0x0000…dEaD'))
 console.log('Circle integrations hub')
 {
   go('/circle')
-  check(await waitFor(() => qa('[data-testid="integration-card"]').length === 7), 'seven integration cards', String(qa('[data-testid="integration-card"]').length))
+  check(await waitFor(() => qa('[data-testid="integration-card"]').length === 3), 'three integration cards (only the ones that work)', String(qa('[data-testid="integration-card"]').length))
   const byId = (id: string) => q(`[data-testid="integration-card"][data-id="${id}"]`) as HTMLElement
   const status = (id: string) => byId(id)?.querySelector('[data-testid="integration-status"]')?.getAttribute('data-status')
-  check(['arc', 'usdc', 'cctp', 'gateway', 'paymaster', 'nanopayments', 'agent'].every((id) => Boolean(byId(id))), 'Arc, USDC, CCTP, Gateway, Paymaster, NanoPayments and Agent Payments are all there')
+  check(['arc', 'usdc', 'cctp'].every((id) => Boolean(byId(id))) && !byId('gateway'), 'Arc, USDC and CCTP are there, and there is no Gateway card')
   check(status('arc') === 'live' && status('usdc') === 'live' && status('cctp') === 'live', 'Arc, USDC and CCTP are Live')
-  check(qa('[data-testid="integration-card"] [data-status="live"]').length === 3, 'nothing else is labelled Live', String(qa('[data-testid="integration-card"] [data-status="live"]').length))
-  check(status('paymaster') === 'not-applicable' && (byId('paymaster').querySelector('[data-testid="status-note"]')?.textContent ?? '') === 'Not applicable on Arc — Arc uses USDC for gas.', 'Paymaster says exactly: Not applicable on Arc — Arc uses USDC for gas.')
-  check(status('gateway') === 'not-integrated' && status('nanopayments') === 'not-integrated' && status('agent') === 'not-integrated', 'Gateway, NanoPayments and Agent Payments are not claimed as integrated')
-  check(/not Circle Nanopayments/.test(byId('nanopayments').textContent ?? '') && /not a Circle Agent Wallet/.test(byId('agent').textContent ?? ''), 'FLUXORA\'s own features are not passed off as Circle\'s')
-  for (const id of ['arc', 'usdc', 'cctp', 'gateway', 'paymaster', 'nanopayments', 'agent']) {
+  check(qa('[data-testid="integration-card"] [data-status="live"]').length === 3, 'every listed integration is Live', String(qa('[data-testid="integration-card"] [data-status="live"]').length))
+  check(!byId('gateway') && !byId('paymaster') && !byId('nanopayments') && !byId('agent'), 'the integrations that are not built (Paymaster, NanoPayments, Agent Payments) are hidden')
+  for (const id of ['arc', 'usdc', 'cctp']) {
     const c = byId(id)
     check(/What it does/.test(c.textContent ?? '') && /How FLUXORA uses it/.test(c.textContent ?? '') && /Status/.test(c.textContent ?? ''), `${id}: what it does, how FLUXORA uses it, status`)
   }
@@ -137,8 +135,8 @@ console.log('Circle integrations hub')
   check(await waitFor(() => /Online|Slow/.test(q('[data-testid="hub-arc-status"]')?.textContent ?? ''), 20000), 'and the real network status')
   check(await waitFor(() => /Active|Paused/.test(q('[data-testid="hub-usdc-state"]')?.textContent ?? ''), 20000), 'the USDC card shows the contract state read from Arc', q('[data-testid="hub-usdc-state"]')?.textContent ?? '')
   const links = qa('[data-testid="integration-card"] a[href^="http"]') as HTMLAnchorElement[]
-  check(links.length >= 7 && links.every((a) => a.target === '_blank' && /noopener/.test(a.rel) && a.href.startsWith('https://')), 'official documentation links open safely', String(links.length))
-  check(/Testnet and Needs credentials are not used today/.test(text()), 'the page says which statuses are not in use today and why')
+  check(links.length >= 3 && links.every((a) => a.target === '_blank' && /noopener/.test(a.rel) && a.href.startsWith('https://')), 'official documentation links open safely', String(links.length))
+  check(/Everything listed here works in this app/.test(text()), 'the page says everything listed works today')
 }
 
 /* ===== 2. The Dashboard: no Universal USDC Payments section, a main navigation menu instead ===== */
@@ -153,8 +151,8 @@ console.log('Main navigation')
   check(Boolean(q('[data-testid="wallet-address-short"]')) && Boolean(q('button[aria-label="Copy address"]')) && Boolean(q('button[aria-label="Show QR code"]')), 'the wallet header keeps the address, Copy and QR')
   const main = qa('[data-testid="sidebar-nav"] [data-testid="nav-item"]').slice(0, 8).map((i) => i.textContent ?? '')
   check(JSON.stringify(main) === JSON.stringify(['Dashboard', 'Send', 'Receive', 'Swap', 'Bridge', 'Activity', 'Payments', 'Settings']), 'the main menu lists Dashboard, Send, Receive, Swap, Bridge, Activity, Payments, Settings', main.join(' | '))
-  check(Boolean(q('[data-testid="mobile-nav"]')) && qa('[data-testid="mobile-nav"] [data-testid="nav-item"]').length === 12, 'the phone menu carries the same items plus the four more pages')
-  const routes: Record<string, string> = { dashboard: '/', send: '/send', receive: '/receive', swap: '/swap', bridge: '/bridge', history: '/history', pay: '/pay', settings: '/settings', explore: '/explore', circle: '/circle', analytics: '/analytics', bridges: '/bridges' }
+  check(!q('[data-testid="mobile-nav"]') && Boolean(q('button[aria-label="Open menu"]')) && qa('[data-testid="sidebar-nav"] [data-testid="nav-item"]').length === 13, 'there is no bottom bar: the menu opens from the top bar and carries the main pages, Gateway, Cross-chain, StableFX and the three more pages')
+  const routes: Record<string, string> = { dashboard: '/', send: '/send', receive: '/receive', swap: '/swap', bridge: '/bridge', history: '/history', pay: '/pay', settings: '/settings', explore: '/explore', analytics: '/analytics', bridges: '/bridges' }
   for (const [view, path] of Object.entries(routes)) {
     go('/')
     await waitFor(() => Boolean(q('[data-testid="sidebar-nav"]')))

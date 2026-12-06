@@ -180,31 +180,33 @@ console.log('Explore Arc with no wallet connected')
   go('/')
   check(await waitFor(() => text().includes('Everything about Arc, in one wallet.'), 20000), 'the home page is Explore Arc')
   check(!text().includes('One Wallet. Every Possibility.'), 'there is no separate connect landing page')
-  check(await waitFor(() => text().includes('MetaMask') && text().includes('WalletConnect')), 'MetaMask and WalletConnect are still offered on the page')
+  check(await waitFor(() => Boolean(q('[data-testid="stat-block"]'))), 'the live stats strip is on the page')
+  check(!text().includes('Show all wallets') && !text().includes('Connect to use your wallet'), 'there is no large wallet connection card')
   const header = q('header') as HTMLElement
   check(Boolean(header && [...header.querySelectorAll('button')].some((b) => /connect/i.test(b.getAttribute('aria-label') ?? b.textContent ?? ''))), 'Connect wallet is in the top bar')
-  for (const h of ['What is Arc?', 'Arc network', 'Explore the ecosystem', 'Developer hub', 'Latest from Arc']) check(text().includes(h), `section: ${h}`)
-  check(text().includes('Arc Mainnet') && text().includes('Chain ID') && (q('[data-testid="explore-chain-id"]')?.textContent ?? '').startsWith('5042'), 'Arc Mainnet and Chain ID 5042 are shown')
-  check(await waitFor(() => /^\d[\d,]*$/.test((q('[data-testid="explore-block"]')?.textContent ?? '').trim()), 20000), 'the current block is a real number read from Arc', q('[data-testid="explore-block"]')?.textContent ?? '')
-  check(await waitFor(() => /same chain/.test(q('[data-testid="explore-chain-id"]')?.textContent ?? ''), 20000), 'the RPC reports chain 5042')
-  check(await waitFor(() => qa('[data-testid="feed-status"] [data-source="live"]').length >= 4), 'every Arc content section says Live once the feed has arrived', `${qa('[data-testid="feed-status"] [data-source="live"]').length} sections`)
-  check(qa('[data-source="config"]').length >= 2, 'fixed app settings are labelled as such')
+  for (const h of ['What is Arc?', 'Explore the ecosystem', 'Developer hub', 'Latest from Arc']) check(text().includes(h), `section: ${h}`)
+  check(text().includes('Chain ID') && await waitFor(() => (q('[data-testid="stat-chain"]')?.textContent ?? '').startsWith('5042')), 'Chain ID 5042 is shown')
+  check(text().includes('Gas token') && text().includes('USDC') && text().includes('RPC latency'), 'the stats strip shows the gas token and RPC latency')
+  check(await waitFor(() => /^\d[\d,]*$/.test((q('[data-testid="stat-block"]')?.textContent ?? '').trim()), 20000), 'the current block is a real number read from Arc', q('[data-testid="stat-block"]')?.textContent ?? '')
+  check(await waitFor(() => /same chain/.test(q('[data-testid="rpc-chain-check"]')?.textContent ?? ''), 20000), 'the RPC reports chain 5042')
+  check(await waitFor(() => /Live · updated/.test(q('[data-testid="status-pill"]')?.textContent ?? '')), 'one status pill in the top bar says Live once the feed has arrived', q('[data-testid="status-pill"]')?.textContent ?? '')
+  check(qa('[data-testid="feed-status"]').length === 0 && qa('main [data-source="config"]').length === 0 && !qa('main .pill').some((p) => /Live|Cached|Built-in/.test(p.textContent ?? '')), 'no section repeats a Live or source badge')
   check(text().includes(`${feedV1.partnersListedByArc} partners`), 'the ecosystem intro states the number Arc lists')
-  check(qa('[data-testid="eco-card"]').length === 24, 'the first 24 ecosystem cards show', String(qa('[data-testid="eco-card"]').length))
-  check(qa('[data-testid="news-item"]').length === feedV1.posts.length, 'every post in the feed is listed', `${qa('[data-testid="news-item"]').length} of ${feedV1.posts.length}`)
-  check(qa('[data-testid="news-item"] time').length === feedV1.posts.length && qa('[data-testid="news-item"] time').every((t) => !Number.isNaN(Date.parse(t.getAttribute('datetime') ?? '')) && (t.textContent ?? '').length > 6), 'every post shows its publication date')
+  check(qa('[data-testid="eco-card"]').length === 8, 'the first 8 ecosystem cards show', String(qa('[data-testid="eco-card"]').length))
+  check(qa('[data-testid="news-item"]').length === Math.min(3, feedV1.posts.length), 'the three newest posts are listed', `${qa('[data-testid="news-item"]').length} of ${Math.min(3, feedV1.posts.length)}`)
+  check(qa('[data-testid="news-item"] time').length === Math.min(3, feedV1.posts.length) && qa('[data-testid="news-item"] time').every((t) => !Number.isNaN(Date.parse(t.getAttribute('datetime') ?? '')) && (t.textContent ?? '').length > 6), 'every post shows its publication date')
   const ext = qa('main a[href^="http"]') as HTMLAnchorElement[]
-  check(ext.length > 40 && ext.every((a) => a.target === '_blank' && /noopener/.test(a.rel)), 'every external link opens in a new tab with noopener', String(ext.length))
+  check(ext.length > 15 && ext.every((a) => a.target === '_blank' && /noopener/.test(a.rel)), 'every external link opens in a new tab with noopener', String(ext.length))
   check(ext.every((a) => a.href.startsWith('https://')), 'every external link is https')
 
   // logos: the official one for every partner, one size, no letters
   const cards = qa('[data-testid="eco-card"]') as HTMLElement[]
   const imgs = qa('[data-testid="eco-card"] img[data-testid="eco-logo"]') as HTMLImageElement[]
-  check(imgs.length === cards.length && cards.length === 24, 'each of the first 24 cards shows a logo image', `${imgs.length} of ${cards.length}`)
+  check(imgs.length === cards.length && cards.length === 8, 'each of the first 8 cards shows a logo image', `${imgs.length} of ${cards.length}`)
   const feedLogoOf = new Map((feedV1.partners as { name: string; logo?: string }[]).map((p) => [p.name, p.logo]))
   check(cards.every((c) => { const name = c.querySelector('.font-display')?.textContent ?? ''; return c.querySelector('img')?.getAttribute('src') === feedLogoOf.get(name) }), 'each logo is the partner\'s own, matched by name')
-  check(imgs.every((i) => i.getAttribute('width') === '32' && i.getAttribute('height') === '32' && /\bh-8\b/.test(i.className) && /\bw-8\b/.test(i.className) && /object-contain/.test(i.className)), 'all logos have the same size and fit')
-  check(cards.every((c) => (c.querySelector('[aria-hidden="true"]')?.className ?? '').includes('h-10 w-10')), 'every logo sits in the same 40px tile')
+  check(imgs.every((i) => i.getAttribute('width') === '44' && i.getAttribute('height') === '44' && /\bh-11\b/.test(i.className) && /\bw-11\b/.test(i.className) && /object-contain/.test(i.className)), 'all logos have the same size and fit')
+  check(cards.every((c) => (c.querySelector('[aria-hidden="true"]')?.className ?? '').includes('h-14 w-14')), 'every logo sits in the same 56px tile')
   check(!cards.some((c) => /^[A-Z0-9]$/.test((c.querySelector('[aria-hidden="true"]')?.textContent ?? '').trim())), 'no card uses a letter in place of a logo')
   check(imgs.every((i) => i.getAttribute('referrerpolicy') === 'no-referrer' && i.getAttribute('loading') === 'lazy' && i.getAttribute('alt') === ''), 'logos load lazily, send no referrer, and are decorative for screen readers')
   // a logo that fails to load becomes the neutral placeholder, not a broken image
@@ -229,26 +231,25 @@ console.log('Explore Arc with no wallet connected')
   grp.click()
   check(await waitFor(() => grp.getAttribute('aria-pressed') === 'true'), 'a group chip can be selected')
   const n = qa('[data-testid="eco-card"]').length
-  check(n > 0 && n < 24, 'the group filter shows only that group', String(n))
-  ;(button('All', q('[role="group"]') as ParentNode) as HTMLButtonElement).click()
-  await waitFor(() => qa('[data-testid="eco-card"]').length === 24)
+  check(n > 0 && n <= 8, 'the group filter shows only that group', String(n))
+  ;(button('All', q('[aria-label="Ecosystem groups"]') as ParentNode) as HTMLButtonElement).click()
+  await waitFor(() => qa('[data-testid="eco-card"]').length === 8)
   button('Show more')?.click()
-  check(await waitFor(() => qa('[data-testid="eco-card"]').length === 48), 'Show more reveals the next 24')
+  check(await waitFor(() => qa('[data-testid="eco-card"]').length === 16), 'Show more reveals the next 8')
 
-  // section chips
-  let scrolled = ''
-  const real = Element.prototype.scrollIntoView
-  Element.prototype.scrollIntoView = function (this: Element) { scrolled = this.id }
-  ;(q('nav[aria-label="Sections of this page"] button:nth-child(5)') as HTMLButtonElement).click()
-  check(scrolled === 'latest', 'the Latest chip jumps to the Latest section')
-  Element.prototype.scrollIntoView = real
+  // the rest of the posts live on the Arc blog
+  const all = q('[data-testid="view-all-posts"]') as HTMLAnchorElement | null
+  check(Boolean(all) && all?.href === (feedV1.sources as { blog: string }).blog && all?.target === '_blank' && /noopener/.test(all?.rel ?? ''), 'View all posts links to the Arc blog in a new tab', all?.href ?? 'missing')
+  check(!q('[data-testid="releases"]') && !text().includes('Developer releases'), 'the Developer releases section is gone from the page')
+  const rl = qa('#developers a[href*="github.com/circlefin/arc-"]') as HTMLAnchorElement[]
+  check(rl.length === 2 && rl.every((a) => /\/releases$/.test(a.href)), 'the Developer hub keeps small links to the arc-node and arc-foundry releases')
 }
 
 /* ===== 3b. Opening or refreshing the page brings newer Arc information, with no code change ===== */
 console.log('Live refresh: newer content, caching, outages')
 {
   const posts = () => qa('[data-testid="news-item"]').map((a) => (a.textContent ?? '').trim())
-  const status = () => (q('#latest [data-testid="feed-status"] [data-source]') as HTMLElement | null)?.getAttribute('data-source') ?? ''
+  const status = () => (q('[data-testid="status-pill"]') as HTMLElement | null)?.getAttribute('data-source') ?? ''
   const newestTitle = (f: FeedFixture) => f.posts[0].title
   const KEY = 'fluxora:arc-feed:v1'
   /** What opening the page again on a later visit does: the device keeps its saved copy, the page starts over */
@@ -260,10 +261,10 @@ console.log('Live refresh: newer content, caching, outages')
   }
 
   // Visit 1 already happened above: version 1 of the feed was served.
-  check(status() === 'live' && posts().length === feedV1.posts.length, 'visit 1: the feed was received and shown as Live', `${posts().length} posts`)
+  check(status() === 'live' && posts().length === Math.min(3, feedV1.posts.length), 'visit 1: the feed was received and shown as Live', `${posts().length} posts`)
   check(!posts().some((t) => t.includes(newestTitle(feedV2))), 'visit 1: the newest post is not there yet (the feed did not have it)')
   check((q('[data-testid="official-rpc"]')?.textContent ?? '') === 'https://rpc-v1.example.io', 'visit 1: the public RPC shown is the one in the feed')
-  check(/Last updated/.test(q('[data-testid="last-updated"]')?.textContent ?? '') && !/cached|built-in/.test(q('[data-testid="last-updated"]')?.textContent ?? ''), 'visit 1: Last updated is shown without a warning')
+  check(/Live · updated/.test(q('[data-testid="status-pill"]')?.textContent ?? '') && !/Cached|Saved copy/.test(q('[data-testid="status-pill"]')?.textContent ?? ''), 'visit 1: the status pill shows when the feed was updated, without a warning')
   const hitsAfterVisit1 = feedHits
   check(hitsAfterVisit1 >= 1, 'visit 1: the feed was really requested', String(hitsAfterVisit1))
 
@@ -277,7 +278,7 @@ console.log('Live refresh: newer content, caching, outages')
   feedBody = feedV2
   await reopen(10)
   check(await waitFor(() => posts().some((t) => t.includes(newestTitle(feedV2)))), 'visit 2: the newer post appears after reopening the page, with no code change', newestTitle(feedV2).slice(0, 48))
-  check(posts().length === feedV2.posts.length && feedHits === hitsAfterVisit1 + 1, 'visit 2: exactly one request was made', String(feedHits - hitsAfterVisit1))
+  check(posts().length === Math.min(3, feedV2.posts.length) && feedHits === hitsAfterVisit1 + 1, 'visit 2: exactly one request was made', String(feedHits - hitsAfterVisit1))
   check((q('[data-testid="official-rpc"]')?.textContent ?? '') === feedV2.rpc.mainnetPrimary, 'visit 2: the RPC information follows the feed too')
   const firstItemTime = q('[data-testid="news-item"] time')
   check(Boolean(firstItemTime) && firstItemTime?.getAttribute('datetime') === feedV2.posts[0].publishedAt, 'visit 2: each post shows its own publication date', firstItemTime?.textContent ?? '')
@@ -288,9 +289,9 @@ console.log('Live refresh: newer content, caching, outages')
   feedStatus = 500
   await reopen(10)
   check(await waitFor(() => status() === 'cached' && Boolean(q('[data-testid="feed-error"]'))), 'outage: the page says Cached and explains why')
-  check(posts().length === feedV2.posts.length && posts().some((t) => t.includes(newestTitle(feedV2))), 'outage: the last good posts stay on screen')
-  check(Boolean(q('[data-testid="feed-error"]')) && /cached/.test(q('[data-testid="last-updated"]')?.textContent ?? ''), 'outage: an error note and the cached notice are shown')
-  check(Boolean(q('#latest [data-testid="feed-retry"]')), 'outage: a Retry button is offered')
+  check(posts().length === Math.min(3, feedV2.posts.length) && posts().some((t) => t.includes(newestTitle(feedV2))), 'outage: the last good posts stay on screen')
+  check(Boolean(q('[data-testid="feed-error"]')) && /Cached/.test(q('[data-testid="status-pill"]')?.textContent ?? ''), 'outage: an error note and the cached notice are shown')
+  check(Boolean(q('[data-testid="status-pill"] [data-testid="feed-retry"]')), 'outage: a Retry button is offered in the status tooltip')
   const stampDuringOutage = JSON.parse(localStorage.getItem(KEY) ?? '{}').fetchedAt as string
   check(Math.abs(Date.parse(stampDuringOutage) - Date.now()) > 8 * 60_000, 'outage: Last updated still shows the last real success, not now')
 
@@ -298,11 +299,11 @@ console.log('Live refresh: newer content, caching, outages')
   feedStatus = 200
   feedBody = { posts: [], partners: [] }
   await reopen(10)
-  check(await waitFor(() => status() === 'cached' && Boolean(q('[data-testid="feed-error"]'))) && posts().length === feedV2.posts.length, 'a broken feed is refused and the good copy stays')
+  check(await waitFor(() => status() === 'cached' && Boolean(q('[data-testid="feed-error"]'))) && posts().length === Math.min(3, feedV2.posts.length), 'a broken feed is refused and the good copy stays')
 
   // It recovers and the user presses Retry
   feedBody = feedV2
-  ;(q('#latest [data-testid="feed-retry"]') as HTMLButtonElement | null)?.click()
+  ;(q('[data-testid="status-pill"] [data-testid="feed-retry"]') as HTMLButtonElement | null)?.click()
   check(await waitFor(() => status() === 'live' && !q('[data-testid="feed-error"]')), 'Retry: the page is Live again and the error is gone')
 
   // A brand new device while the feed is down
@@ -310,15 +311,8 @@ console.log('Live refresh: newer content, caching, outages')
   feedStatus = 500
   await reopen(0)
   check(await waitFor(() => status() === 'built-in' && Boolean(q('[data-testid="feed-error"]'))), 'a new device with the feed down shows the built-in copy, labelled')
-  check(posts().length === ARC_CONTENT.posts.length && /built-in/.test(q('[data-testid="last-updated"]')?.textContent ?? ''), 'it lists only what is in the built-in copy')
+  check(posts().length === Math.min(3, ARC_CONTENT.posts.length) && /Saved copy/.test(q('[data-testid="status-pill"]')?.textContent ?? ''), 'it lists only what is in the built-in copy')
 
-  // Developer releases come straight from GitHub (read only; skipped if GitHub is unreachable from here)
-  await waitFor(() => qa('[data-testid="release-item"]').length > 0 || /could not be loaded/.test(q('[data-testid="releases"]')?.textContent ?? ''), 20000)
-  const rel = qa('[data-testid="release-item"]')
-  if (rel.length) {
-    check(rel.length >= 2 && rel.every((r) => /GitHub/.test(r.textContent ?? '') && Boolean(r.querySelector('time')?.getAttribute('datetime'))), 'developer releases are dated and sourced', rel.map((r) => (r.querySelector('span span')?.textContent ?? '')).slice(0, 2).join(', '))
-    check(/Live from GitHub/.test(q('[data-testid="releases"]')?.textContent ?? ''), 'and labelled live')
-  } else console.log('      GitHub releases were not reachable from here: that part is skipped')
 
   feedStatus = 200
   feedBody = feedV2
@@ -332,12 +326,12 @@ console.log('Explore Arc with a wallet connected')
   await (connect as unknown as (c: unknown, p: unknown) => Promise<unknown>)(config, { connector: fakeWallet })
   go('/')
   check(await waitFor(() => text().includes('Total balance')), 'a connected wallet sees the dashboard at the home page')
-  check(!text().includes('Everything about Arc, in one wallet.'), 'the dashboard is not replaced by Explore Arc')
-  check(Boolean([...document.querySelectorAll('aside nav button')].some((b) => b.textContent?.trim() === 'Explore')), 'the sidebar has an Explore entry')
-  button('Explore all')?.click()
-  check(await waitFor(() => text().includes('Everything about Arc, in one wallet.')), 'Explore all on the dashboard opens Explore Arc')
+  check(!q('[data-testid="connect-prompt"]') && Boolean(button('View my balances')), 'balances replace the Connect wallet prompt, and the hero offers View my balances')
+  check(Boolean([...document.querySelectorAll('aside nav button')].some((b) => b.textContent?.trim() === 'Explore Arc')), 'the sidebar has an Explore Arc entry')
+  ;([...document.querySelectorAll('aside nav button')].find((b) => b.textContent?.trim() === 'Explore Arc') as HTMLButtonElement | undefined)?.click()
+  check(await waitFor(() => text().includes('Everything about Arc, in one wallet.')), 'the Explore Arc menu entry opens Explore Arc')
   check(window.location.pathname === '/explore', 'its address is /explore', window.location.pathname)
-  check(Boolean(button('Open my wallet')), 'a connected wallet gets an Open my wallet shortcut')
+  check(await waitFor(() => Boolean(button('Open my wallet'))), 'a connected wallet gets an Open my wallet shortcut')
   check(!text().includes('Connect to use your wallet'), 'the connect card is hidden once connected')
   button('Open my wallet')?.click()
   check(await waitFor(() => text().includes('Total balance')), 'Open my wallet returns to the dashboard')

@@ -19,6 +19,11 @@ html[data-mode='dark'] {
   --a: #8257ff;
   --b: #8257ff;
   --on: #ffffff;
+  /* Signature gradient: violet to cyan. --g2d is the deeper cyan used behind white button text (4:1 or better). */
+  --g1: #8257ff; --g2: #27d9ff; --g2d: #0b86b8; --g1d: #6b3df0;
+  --card-glass: rgb(17 23 41 / 0.55);
+  --glow: rgb(130 87 255 / 0.45); --glow2: rgb(39 217 255 / 0.35);
+  --edge-a: rgb(130 87 255 / 0.6); --edge-b: rgb(255 255 255 / 0.07); --edge-c: rgb(39 217 255 / 0.45);
   --fg: 255 255 255;
   --s100: 241 245 249; --s200: 226 232 240; --s300: 203 213 225; --s400: 148 163 184; --s500: 100 116 139; --s600: 71 85 105;
   --n950: 6 9 22; --n900: 9 13 28; --n800: 20 26 46; --n700: 27 35 64; --n600: 37 47 85;
@@ -33,6 +38,10 @@ html[data-mode='light'] {
   --a: #6d44f0;
   --b: #6d44f0;
   --on: #ffffff;
+  --g1: #6d44f0; --g2: #0a8aa8; --g2d: #0a7ea3; --g1d: #5a33d6;
+  --card-glass: rgb(255 255 255 / 0.7);
+  --glow: rgb(109 68 240 / 0.28); --glow2: rgb(10 138 168 / 0.22);
+  --edge-a: rgb(109 68 240 / 0.45); --edge-b: rgb(15 23 42 / 0.08); --edge-c: rgb(10 138 168 / 0.4);
   --fg: 15 23 42;
   /* Secondary text steps are darker than the dark theme's: every step but s600 (placeholders) reads at 4.5:1 or better on cards and page. */
   --s100: 15 23 42; --s200: 30 41 59; --s300: 51 65 85; --s400: 71 85 105; --s500: 90 104 128; --s600: 112 126 150;
@@ -53,33 +62,60 @@ html[data-mode='light'] {
 body {
   margin: 0;
   min-height: 100dvh;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
+  font-size: 15.5px;
+  line-height: 1.55;
   color: var(--text);
   background: transparent;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 img, svg { max-width: 100%; }
+/* Nothing may push the page sideways on small screens: clip (not hidden) keeps the sticky header and normal scrolling intact. */
+html, #root { overflow-x: clip; }
 
 @layer components {
-  /* Flat card: no blur, no gradient, one hairline. Cheap to paint, so scrolling and navigation stay smooth. */
+  /* Glass card: translucent fill, soft blur, a 1px violet-to-cyan edge (drawn by ::before so it stays crisp on any background) and a soft shadow. */
   .glass {
-    background: var(--card);
-    border: 1px solid var(--line);
+    position: relative;
+    background: var(--card-glass);
+    -webkit-backdrop-filter: blur(14px) saturate(1.25);
+    backdrop-filter: blur(14px) saturate(1.25);
+    border: 1px solid transparent;
+    box-shadow: 0 14px 40px -22px rgb(0 0 0 / 0.55);
   }
+  .glass::before {
+    content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+    background: linear-gradient(135deg, var(--edge-a), var(--edge-b) 42%, var(--edge-c));
+    opacity: 0.55; transition: opacity 0.25s ease;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+  }
+  .glass:hover::before { opacity: 0.95; }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass { background: var(--card); } }
   .glass-inner {
     background: var(--inner);
     border: 1px solid var(--line);
   }
-  .lift { transition: border-color 0.15s ease, background-color 0.15s ease; }
-  .lift:hover { border-color: color-mix(in srgb, var(--a) 55%, transparent); }
+  /* Hover: lift 4px and glow. Only transform, box-shadow and opacity change, so it never reflows the page. */
+  .lift { transition: transform 0.25s cubic-bezier(.2,.8,.2,1), box-shadow 0.25s ease, border-color 0.15s ease; }
+  .lift:hover, .lift:focus-visible { transform: translate3d(0, -4px, 0); box-shadow: 0 18px 44px -18px var(--glow), 0 0 0 1px color-mix(in srgb, var(--g1) 25%, transparent); }
 
   .btn-primary {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl px-5 font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-40;
+    @apply relative inline-flex min-h-[48px] items-center justify-center gap-2 overflow-hidden rounded-2xl px-5 font-semibold transition duration-150 disabled:cursor-not-allowed disabled:opacity-40;
     color: var(--on);
-    background: var(--a);
+    background: linear-gradient(135deg, var(--g1d), var(--g2d));
+    box-shadow: 0 10px 28px -12px var(--glow), inset 0 1px 0 rgb(255 255 255 / 0.22);
+    isolation: isolate;
   }
-  .btn-primary:hover:not(:disabled) { filter: brightness(1.1); }
+  /* Shine: a light band sweeps across on hover and keyboard focus. Transform only. */
+  .btn-primary::after {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.38) 50%, transparent 70%);
+    transform: translate3d(-130%, 0, 0); transition: transform 0.7s cubic-bezier(.2,.8,.2,1);
+  }
+  .btn-primary:hover:not(:disabled)::after, .btn-primary:focus-visible:not(:disabled)::after { transform: translate3d(130%, 0, 0); }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.08); box-shadow: 0 14px 34px -12px var(--glow2), inset 0 1px 0 rgb(255 255 255 / 0.28); }
   .btn-primary:active:not(:disabled) { transform: scale(0.99); }
   .btn-ghost {
     @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 text-sm font-medium text-slate-100 transition-colors hover:border-white/20 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40;
@@ -91,9 +127,10 @@ img, svg { max-width: 100%; }
   .label { @apply text-xs font-semibold uppercase tracking-[0.1em] text-slate-400; }
   .pill { @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-200; }
 
-  /* Brand text is solid now: no animated gradients. */
-  .gradient-text, .theme-text { color: var(--a); }
-  .theme-chip { background: var(--a); color: var(--on); }
+  /* Brand text: static violet-to-cyan gradient (never animated). */
+  .gradient-text { background: linear-gradient(100deg, var(--g1), var(--g2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .theme-text { color: var(--a); }
+  .theme-chip { background: linear-gradient(135deg, var(--g1d), var(--g2d)); color: var(--on); }
   .skeleton { position: relative; overflow: hidden; background: rgb(var(--fg) / 0.07); border-radius: 12px; }
   .skeleton::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgb(var(--fg) / 0.08), transparent); animation: shimmer 1.6s infinite; }
   .fx-pulse { animation: fxPulse 1.8s ease-in-out infinite; }
@@ -103,10 +140,12 @@ img, svg { max-width: 100%; }
 
 /* Arc surfaces: the balance hero, status cards and the small glow used on the one active thing on a screen. */
 .surface-hero {
-  background: linear-gradient(160deg, rgb(130 87 255 / 0.22), rgb(39 217 255 / 0.06) 58%, transparent), var(--card);
-  border: 1px solid color-mix(in srgb, var(--a) 28%, var(--line));
+  background: linear-gradient(160deg, rgb(130 87 255 / 0.24), rgb(39 217 255 / 0.08) 58%, transparent), var(--card-glass);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid color-mix(in srgb, var(--a) 32%, var(--line));
 }
-html[data-mode='light'] .surface-hero { background: linear-gradient(160deg, rgb(109 68 240 / 0.1), rgb(10 111 137 / 0.04) 58%, transparent), var(--card); }
+html[data-mode='light'] .surface-hero { background: linear-gradient(160deg, rgb(109 68 240 / 0.12), rgb(10 111 137 / 0.05) 58%, transparent), var(--card-glass); }
 .soft-ring { box-shadow: 0 0 0 1px color-mix(in srgb, var(--a) 40%, transparent), 0 10px 30px -14px color-mix(in srgb, var(--a) 70%, transparent); }
 .soft-glow { box-shadow: 0 8px 28px -14px color-mix(in srgb, var(--a) 65%, transparent); }
 .tap { transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease; }
@@ -158,3 +197,51 @@ html[data-mode='light'] .divide-white\/5 > :not([hidden]) ~ :not([hidden]) { bor
 /* Explore Arc: slow drift for the arc mark (off for people who prefer reduced motion, see the global rule above) */
 @keyframes arcSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .arc-spin { animation: arcSpin 48s linear infinite; }
+
+
+/* ---------------------------------------------------------------------------
+   Premium layer: focus, mesh background, spotlight, reveal, marquee, hero orb.
+   Everything below animates transform or opacity only.
+--------------------------------------------------------------------------- */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--g2); outline-offset: 2px; border-radius: 12px;
+}
+.skip-link { position: fixed; left: 12px; top: 12px; z-index: 100; transform: translateY(-160%); border-radius: 12px; padding: 10px 16px; font-weight: 600; background: var(--card); color: var(--text); border: 1px solid var(--line); }
+.skip-link:focus { transform: translateY(0); }
+
+.mesh-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.mesh-bg > span { position: absolute; border-radius: 9999px; will-change: transform; }
+.mesh-bg .m1 { left: -12%; top: -18%; width: 62vw; height: 62vw; background: radial-gradient(closest-side, rgb(130 87 255 / 0.30), transparent); animation: meshA 26s ease-in-out infinite; }
+.mesh-bg .m2 { right: -14%; top: 4%; width: 54vw; height: 54vw; background: radial-gradient(closest-side, rgb(39 217 255 / 0.18), transparent); animation: meshB 32s ease-in-out infinite; }
+.mesh-bg .m3 { left: 28%; bottom: -30%; width: 58vw; height: 58vw; background: radial-gradient(closest-side, rgb(255 85 184 / 0.10), transparent); animation: meshA 38s ease-in-out infinite reverse; }
+html[data-mode='light'] .mesh-bg .m1 { background: radial-gradient(closest-side, rgb(109 68 240 / 0.16), transparent); }
+html[data-mode='light'] .mesh-bg .m2 { background: radial-gradient(closest-side, rgb(10 138 168 / 0.12), transparent); }
+html[data-mode='light'] .mesh-bg .m3 { background: radial-gradient(closest-side, rgb(255 85 184 / 0.07), transparent); }
+
+.spotlight { position: fixed; left: 0; top: 0; z-index: 0; width: 640px; height: 640px; margin: -320px 0 0 -320px; pointer-events: none; opacity: 0; transition: opacity 0.4s ease; will-change: transform;
+  background: radial-gradient(closest-side, rgb(130 87 255 / 0.16), rgb(39 217 255 / 0.06) 55%, transparent); }
+.spotlight.on { opacity: 1; }
+html[data-mode='light'] .spotlight { background: radial-gradient(closest-side, rgb(109 68 240 / 0.10), rgb(10 138 168 / 0.04) 55%, transparent); }
+
+.reveal { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity 0.7s cubic-bezier(.2,.8,.2,1), transform 0.7s cubic-bezier(.2,.8,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 48s linear infinite; will-change: transform; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .marquee { overflow-x: auto; } .reveal { opacity: 1; transform: none; } }
+
+.orb-core { background: radial-gradient(circle at 35% 30%, #c9b8ff, #8257ff 38%, #1b6fe0 70%, #27d9ff); box-shadow: 0 0 44px 4px var(--glow); }
+.hero-ring { position: absolute; border-radius: 9999px; border: 2px solid rgb(var(--fg) / 0.08); border-top-color: var(--g2); border-right-color: var(--g1); box-shadow: 0 0 22px -6px var(--glow2), inset 0 0 22px -10px var(--glow); will-change: transform; }
+.orb-body { position: relative; overflow: hidden; border-radius: 9999px; box-shadow: 0 0 36px 4px var(--glow), 0 0 44px 6px var(--glow2); }
+.orb-hue { position: absolute; inset: -50%; background: conic-gradient(from 0deg, #8257ff, #27d9ff, #3f7bff, #c9b8ff, #27d9ff, #8257ff); }
+.orb-shade { position: absolute; inset: 0; background: radial-gradient(circle at 34% 28%, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0) 46%), radial-gradient(circle at 70% 78%, rgb(11 16 48 / 0.35), transparent 60%); }
+
+.nav-active { background: linear-gradient(135deg, rgb(130 87 255 / 0.28), rgb(39 217 255 / 0.12)); box-shadow: inset 0 0 0 1px rgb(130 87 255 / 0.45), 0 8px 24px -14px var(--glow); }
+html[data-mode='light'] .nav-active { background: linear-gradient(135deg, rgb(109 68 240 / 0.14), rgb(10 138 168 / 0.08)); }
+.chip-active { background: linear-gradient(135deg, var(--g1d), var(--g2d)); color: var(--on); border-color: transparent; }
+.badge-grad { background: linear-gradient(135deg, rgb(130 87 255 / 0.22), rgb(39 217 255 / 0.14)); border: 1px solid rgb(130 87 255 / 0.35); }
+html[data-mode='light'] .badge-grad { background: linear-gradient(135deg, rgb(109 68 240 / 0.14), rgb(10 138 168 / 0.1)); }
+
+/* Phones and tablets: the background mesh stays still, so there is nothing animating off screen. */
+@media (max-width: 1023px) { .mesh-bg > span { animation: none; } }

@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { ArrowUpRight, Ban, CircleDashed, Coins, Fuel, KeyRound, Link2, Network, Bot, Waypoints, FlaskConical, CheckCircle2 } from 'lucide-react'
+import { ArrowUpRight, Ban, CircleDashed, Coins, Fuel, KeyRound, Link2, Network, Bot, FlaskConical, CheckCircle2 } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { STATUS_LABEL, type Integration, type IntegrationStatus } from '@/lib/circleIntegrations'
 import type { View } from '@/lib/router'
@@ -16,7 +16,7 @@ const STATUS_STYLE: Record<IntegrationStatus, { tone: string; icon: ReactNode }>
 
 /** Arc's own logo, exactly as arc.io serves it. Only Arc and USDC have official marks here; the other products get a plain icon, never an invented logo. */
 const ARC_LOGO = { light: 'https://cdn.prod.website-files.com/685311a976e7c248b5dfde95/688f6e47d217527a8db50637_logo.webp', dark: 'https://cdn.prod.website-files.com/685311a976e7c248b5dfde95/688f6e47eca8d8e359537b5f_logo-ondark.svg' }
-const PLAIN = { gateway: Waypoints, paymaster: Fuel, nanopayments: Coins, agent: Bot, cctp: Link2 } as const
+const PLAIN = { paymaster: Fuel, nanopayments: Coins, agent: Bot, cctp: Link2 } as const
 
 function Mark({ id }: { id: Integration['id'] }) {
   const [arcFailed, setArcFailed] = useState(false)

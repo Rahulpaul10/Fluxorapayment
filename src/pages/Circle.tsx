@@ -5,7 +5,7 @@ import { ArrowRight, ShieldCheck } from 'lucide-react'
 import type { View } from '@/lib/router'
 import { ARC_CHAIN_ID, explorerAddress } from '@/config/networks'
 import { useRpcHealth } from '@/hooks/useRpcHealth'
-import { INTEGRATIONS, STATUS_LABEL, type IntegrationStatus } from '@/lib/circleIntegrations'
+import { INTEGRATIONS, type IntegrationStatus } from '@/lib/circleIntegrations'
 import { ARC_TOKEN_MESSENGER, CCTP_DOMAINS } from '@/lib/cctpHistory'
 import { checkUsdcCompliance } from '@/lib/circleUsdc'
 import { USDC } from '@/lib/tokens'
@@ -57,13 +57,15 @@ function CctpFacts() {
   )
 }
 
-const ORDER: IntegrationStatus[] = ['live', 'testnet', 'needs-credentials', 'not-applicable', 'not-integrated']
+/** Only what works is listed: integrations that are not built, or do not apply on Arc, are hidden. */
+const WORKING = INTEGRATIONS.filter((i) => i.status === 'live')
+const ORDER: IntegrationStatus[] = ['live']
 
 export function Circle({ navigate }: { navigate: (v: View, search?: string) => void }) {
-  const used = ORDER.filter((s) => INTEGRATIONS.some((i) => i.status === s))
+  const used = ORDER.filter((s) => WORKING.some((i) => i.status === s))
   return (
     <div className="mx-auto max-w-5xl space-y-4">
-      <PageTitle title="Circle integrations" subtitle="What FLUXORA really uses, and what it does not" />
+      <PageTitle title="Circle integrations" subtitle="The Circle products FLUXORA uses today" />
       <section className="glass rounded-3xl p-4" aria-label="Status key">
         <p className="flex items-start gap-2 text-sm text-slate-300">
           <ShieldCheck size={16} className="mt-0.5 shrink-0 text-flux-green" aria-hidden="true" />
@@ -73,16 +75,16 @@ export function Circle({ navigate }: { navigate: (v: View, search?: string) => v
           {used.map((s) => (
             <li key={s} className="flex items-center gap-2 text-xs text-slate-400">
               <StatusPill status={s} />
-              <span>{INTEGRATIONS.filter((i) => i.status === s).length}</span>
+              <span>{WORKING.filter((i) => i.status === s).length}</span>
             </li>
           ))}
         </ul>
         <p className="mt-2 text-xs text-slate-500">
-          Statuses in use: {used.map((s) => STATUS_LABEL[s]).join(', ')}. Testnet and Needs credentials are not used today because FLUXORA runs on Arc Mainnet and calls no Circle API that needs a key.
+          Everything listed here works in this app on Arc Mainnet.
         </p>
       </section>
       <ul className="grid gap-3 md:grid-cols-2" data-testid="integration-list">
-        {INTEGRATIONS.map((i) => (
+        {WORKING.map((i) => (
           <IntegrationCard key={i.id} item={i} navigate={navigate} facts={i.id === 'arc' ? <ArcFacts /> : i.id === 'usdc' ? <UsdcFacts /> : i.id === 'cctp' ? <CctpFacts /> : undefined} />
         ))}
       </ul>

@@ -2,11 +2,11 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import clsx from 'clsx'
 import { ConnectKitButton } from 'connectkit'
 import { useAccount, useDisconnect, useSwitchChain } from 'wagmi'
-import { AlertTriangle, Check, ChevronDown, Copy, ExternalLink, LogOut, Plug } from 'lucide-react'
+import { AlertTriangle, Check, ChevronDown, Copy, ExternalLink, LogOut, Menu as MenuIcon, Plug } from 'lucide-react'
 import { toast } from 'sonner'
 import { NETWORKS, networkById, ARC_CHAIN_ID, asChainId, explorerAddress, isSupportedChain } from '@/config/networks'
 import { shortAddr } from '@/lib/format'
-import { ConnectionStatus } from './ConnectionStatus'
+import { StatusPill } from './StatusPill'
 import { Wordmark } from './Logo'
 import { ThemeToggle } from './ThemeToggle'
 
@@ -184,18 +184,31 @@ function WalletMenu() {
   )
 }
 
-export function Header({ onHome }: { onHome?: () => void }) {
+export function Header({ onHome, onMenu }: { onHome?: () => void; onMenu?: () => void }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-white/5 bg-navy-900">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 lg:px-8">
-        <button type="button" onClick={onHome} className="shrink-0 lg:invisible" aria-label="FLUXORA home">
-          {/* Narrow phones show the symbol only, so the wallet button always fits */}
-          <Wordmark size={32} textClassName="max-[459px]:hidden" />
-        </button>
-        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
-          <ConnectionStatus />
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-navy-900/70 backdrop-blur-xl">
+      <div className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between gap-3 px-5 sm:px-8 lg:px-10">
+        <div className="flex min-w-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={onMenu}
+            aria-label="Open menu"
+            aria-controls="main-sidebar"
+            className="glass flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-slate-200 lg:hidden"
+          >
+            <MenuIcon size={20} aria-hidden="true" />
+          </button>
+          <button type="button" onClick={onHome} className="shrink-0 lg:hidden" aria-label="FLUXORA home">
+            {/* Narrow phones show the symbol only, so the wallet button always fits */}
+            <Wordmark size={30} textClassName="max-[559px]:hidden" />
+          </button>
+        </div>
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2.5">
+          {/* One status indicator for the app: network health and feed freshness, details in its tooltip */}
+          <StatusPill />
           <NetworkSelector />
           <ThemeToggle />
+          {/* One wallet control: a Connect button when disconnected, avatar and short address when connected */}
           <WalletMenu />
         </div>
       </div>

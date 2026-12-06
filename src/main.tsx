@@ -51,7 +51,7 @@ async function bootstrap() {
           <ConnectKitProvider
             theme="midnight"
             customTheme={{
-              '--ck-font-family': "'DM Sans', sans-serif",
+              '--ck-font-family': "'Inter', sans-serif",
               '--ck-accent-color': '#8257FF',
               '--ck-accent-text-color': '#ffffff',
               '--ck-body-background': '#141A2E',

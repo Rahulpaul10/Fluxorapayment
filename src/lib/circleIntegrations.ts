@@ -15,7 +15,7 @@ export const STATUS_LABEL: Record<IntegrationStatus, string> = {
 }
 
 export interface Integration {
-  id: 'arc' | 'usdc' | 'cctp' | 'gateway' | 'paymaster' | 'nanopayments' | 'agent'
+  id: 'arc' | 'usdc' | 'cctp' | 'paymaster' | 'nanopayments' | 'agent'
   name: string
   does: string
   usage: string
@@ -57,15 +57,6 @@ export const INTEGRATIONS: Integration[] = [
     statusNote: 'Working for mainnet routes between Arc and the other supported networks.',
     docs: { label: 'CCTP docs', url: 'https://developers.circle.com/cctp' },
     open: { view: 'universal', label: 'Universal Pay' },
-  },
-  {
-    id: 'gateway',
-    name: 'Gateway',
-    does: 'A unified USDC balance across chains with fast crosschain transfers.',
-    usage: 'FLUXORA does not use Gateway yet. Circle lists Arc as supported, so it could be added.',
-    status: 'not-integrated',
-    statusNote: 'Supported on Arc by Circle, but not built into FLUXORA.',
-    docs: { label: 'Gateway docs', url: 'https://developers.circle.com/gateway' },
   },
   {
     id: 'paymaster',
