@@ -82,7 +82,7 @@ All public. Full list and meaning in [`.env.example`](.env.example) and [`docs/C
 - `VITE_WALLETCONNECT_PROJECT_ID` (optional) enables WalletConnect
 - `VITE_APP_URL` (optional) public URL shown to wallets; empty uses the page's own origin
 - `VITE_ARC_RPC_URL`, `VITE_ARC_EXPLORER_URL`, `VITE_RPC_URL_<chainId>`, `VITE_EXPLORER_URL_<chainId>` (optional) network overrides
-- `VITE_FLUXORA_TOKEN_ADDRESS`, `VITE_FLUXORA_PAYMENTS_ADDRESS` set after you deploy
+- `VITE_FLUXORA_TOKEN_ADDRESS`, `VITE_FLUXORA_PAYMENTS_ADDRESS` set after you deploy. Until the payments address is set, the Pay page shows only the direct send flow; the Request and Receipts tabs appear once it is set
 - `VITE_FLUXORA_DEPLOY_BLOCK` (optional)
 - `VITE_ARC_CONTENT_URL` (optional) where the Arc content feed is published. Empty uses `public/arc-content.json` in this project's GitHub repository (raw.githubusercontent.com), then the copy deployed with the site. The file is refreshed by running `bun run content:feed` (needs internet) and committing the result; no scheduled job is included in this repository
 - `VITE_FLUXORA_PAY_ADDRESS` (optional) your own FluxoraPay payment contract on Arc mainnet. When set, Send pays USDC through it; when empty, Send makes a plain USDC transfer

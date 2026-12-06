@@ -19,7 +19,8 @@ import type { DeliveryExpectation } from '@/lib/circleUsdc'
 import { ensureAllowance } from '@/lib/tx'
 import { bytes32ToRef, refToBytes32 } from '@/lib/payments'
 import type { View } from '@/lib/router'
-import { ArcGate, NotDeployed } from '@/components/Gate'
+import { ArcGate } from '@/components/Gate'
+import { Send } from '@/pages/Send'
 import { TokenButton, TokenPicker } from '@/components/TokenSelect'
 import { TxStatus } from '@/components/TxStatus'
 import { Card, Notice, PageTitle, Row, Segmented, Spinner } from '@/components/ui'
@@ -29,7 +30,18 @@ import { ReceiptsTab } from '@/components/pay/ReceiptsTab'
 
 type Tab = 'pay' | 'request' | 'receipts'
 
+/**
+ * While the payments contract is not configured, the Pay page is just the direct send flow: no Request or Receipts tabs
+ * and no setup instructions. Once the address is configured, the full Pay, Request and Receipts page comes back by itself.
+ */
 export function Pay({ params, navigate }: { params: URLSearchParams; navigate: (v: View, search?: string) => void }) {
+  if (!FLUXORA.payments) {
+    return <Send presetTo={params.get('to') ?? undefined} presetAmount={params.get('amount') ?? undefined} presetToken={params.get('token') ?? undefined} />
+  }
+  return <PayWithContract params={params} navigate={navigate} />
+}
+
+function PayWithContract({ params, navigate }: { params: URLSearchParams; navigate: (v: View, search?: string) => void }) {
   const [tab, setTab] = useState<Tab>('pay')
   return (
     <>
@@ -192,18 +204,6 @@ function PayTab({ params, navigate }: { params: URLSearchParams; navigate: (v: V
     } finally {
       setPhase('idle')
     }
-  }
-
-  if (!FLUXORA.payments) {
-    return (
-      <Card className="space-y-4">
-        <NotDeployed contracts={['payments']} />
-        <Notice tone="info">Payments with receipts are off until the contract is configured. You can still send directly to any address with a normal transfer.</Notice>
-        <button className="btn-primary w-full" onClick={() => navigate('send', `?to=${encodeURIComponent(to)}&amount=${encodeURIComponent(amount)}&token=${symbol}`)}>
-          Continue to Send
-        </button>
-      </Card>
-    )
   }
 
   if (hash) {

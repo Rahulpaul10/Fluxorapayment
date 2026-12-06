@@ -159,6 +159,12 @@ console.log('Main navigation')
     ;(q(`[data-testid="sidebar-nav"] [data-testid="nav-item"][data-view="${view}"]`) as HTMLButtonElement).click()
     check(await waitFor(() => window.location.pathname === path), `${view}: opens ${path}`)
   }
+  // While the payments contract is not configured, Pay is only the direct send flow: no Request or Receipts tabs, no setup text
+  go('/pay')
+  check(await waitFor(() => text().includes('Recipient address') || text().includes('Connect your wallet')), 'Pay shows the direct send flow')
+  check(!qa('button').some((b) => ['Request', 'Receipts'].includes(b.textContent?.trim() ?? '')), 'no Request or Receipts tab while the payments contract is not configured')
+  check(!/Not Deployed|AFTER YOU DEPLOY|VITE_|docs\/DEPLOYMENT/i.test(text()), 'no Contract Not Deployed card, env variable names or docs paths on Pay')
+  check(['universal', 'nanopay', 'agent'].every((v) => Boolean(q(`[data-testid="payments-tabs"] [data-view="${v}"]`))) && Boolean(q('[data-testid="payments-tabs"] [data-view="pay"]')), 'Pay, Universal Pay, NanoPay and Agent Pay tabs are all still there')
   for (const [view, path] of Object.entries({ universal: '/universal', nanopay: '/nanopay', agent: '/agent' })) {
     go('/pay')
     await waitFor(() => Boolean(q('[data-testid="payments-tabs"]')))
