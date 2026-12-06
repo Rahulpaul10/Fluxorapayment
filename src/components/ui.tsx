@@ -4,6 +4,8 @@ import { TokenEURC, TokenETH, TokenUSDC } from '@web3icons/react'
 import clsx from 'clsx'
 import { toast } from 'sonner'
 import type { TokenInfo } from '@/lib/tokens'
+// Circle's official cirBTC icon, taken unmodified from the Circle brand kit (circle.com/pressroom, cirBTC_Icon.svg)
+import cirbtcIcon from '@/assets/tokens/cirBTC.svg'
 
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
   return <section className={clsx('glass rounded-3xl p-5 sm:p-6', className)}>{children}</section>
@@ -44,6 +46,7 @@ export function TokenIcon({ token, size = 32 }: { token: Pick<TokenInfo, 'symbol
   if (token.symbol === 'USDC') return <TokenUSDC variant="branded" size={size} />
   if (token.symbol === 'EURC') return <TokenEURC variant="branded" size={size} />
   if (token.symbol === 'WETH') return <TokenETH variant="branded" size={size} />
+  if (token.symbol === 'cirBTC') return <img src={cirbtcIcon} alt="cirBTC" width={size} height={size} className="shrink-0 rounded-full object-contain" style={{ width: size, height: size }} />
   return (
     <span
       className="inline-flex shrink-0 items-center justify-center rounded-full font-display text-xs font-bold text-[#ffffff]"
