@@ -4,11 +4,12 @@ import { ArrowRight } from 'lucide-react'
 import type { View } from '@/lib/router'
 import { CIRCLE_FEATURES, type CircleFeature } from '@/lib/circleFeatures'
 
-/** Only features that work are shown. Anything marked 'soon' in the list is hidden completely, with no placeholder. */
-const WORKING = CIRCLE_FEATURES.filter((f) => f.status === 'live')
 import { prefetchView } from '@/lib/viewLoaders'
 import { Reveal } from '@/components/fx/Reveal'
 import { SectionHeader } from '@/components/explore/SectionHeader'
+
+/** Only features that work are shown. Anything not live is hidden completely, with no placeholder. */
+const WORKING = CIRCLE_FEATURES.filter((f) => f.status === 'live')
 
 function FeatureCard({ f, connected, navigate, connect }: { f: CircleFeature; connected: boolean; navigate: (v: View, search?: string) => void; connect: () => void }) {
   const Icon = f.icon
@@ -54,16 +55,13 @@ function FeatureCard({ f, connected, navigate, connect }: { f: CircleFeature; co
   )
 }
 
-/** "Powered by Circle": what FLUXORA does with each Circle product, with real buttons only. */
+/** The dashboard's feature cards: what each feature does, with real buttons only. Circle is credited in the notes and the footer. */
 export function CircleFeatures({ navigate }: { navigate: (v: View, search?: string) => void }) {
   const { isConnected } = useAccount()
   return (
     <section id="circle-features" aria-labelledby="circle-h" className="scroll-mt-28 space-y-6">
-      <Reveal className="flex flex-wrap items-end justify-between gap-4">
-        <SectionHeader id="circle-h" title="Powered by Circle" />
-        <button type="button" className="btn-ghost !min-h-[44px] gap-1.5 px-5" onClick={() => navigate('circle')}>
-          View all features <ArrowRight size={15} aria-hidden="true" />
-        </button>
+      <Reveal>
+        <SectionHeader id="circle-h" title="Payment features" />
       </Reveal>
       <ConnectKitButton.Custom>
         {({ show }) => (

@@ -159,19 +159,36 @@ console.log('Timeline component, rendered with sample rows (a component test: th
   check([...host.querySelectorAll('a')].every((a) => (a.textContent ?? '').includes('View on Arc Explorer') && /\/tx\/0x[0-9a-f]{64}$/.test((a as HTMLAnchorElement).href)), 'each links to its transaction on the Arc explorer')
 }
 
-console.log('Powered by Circle (real buttons only)')
+console.log('Payment features (real buttons only)')
 const feats = qa('[data-testid="circle-feature"]') as HTMLElement[]
 const feat = (id: string) => feats.find((f) => f.id === `feature-${id}`)
-check(text().includes('Powered by Circle') && feats.length === 3, 'three Circle feature cards (the ones that work)', String(feats.length))
-check(['Cross-chain transfer (CCTP)', 'StableFX', 'Faucet'].every((t) => feats.some((f) => (f.querySelector('h3')?.textContent ?? '') === t)), 'CCTP, StableFX and Faucet are listed, and there is no Gateway card')
+check(text().includes('Payment features') && !text().includes('Powered by Circle') && feats.length === 3, 'three feature cards (the ones that work), and no Powered by Circle heading', String(feats.length))
+check(['CCTP V2', 'StableFX', 'Faucet'].every((t) => feats.some((f) => (f.querySelector('h3')?.textContent ?? '') === t)), 'CCTP V2, StableFX and Faucet are listed, and there is no Gateway card')
 check(!feat('gateway') && !feats.some((f) => (f.textContent ?? '').includes('Gateway')) && !feat('wallets') && !feat('contracts') && !text().includes('Coming soon') && feats.every((f) => f.getAttribute('data-status') === 'live'), 'features that do not work are hidden: no Coming soon badge, no disabled placeholder')
 check(['cctp', 'stablefx', 'faucet'].every((id) => { const f = feat(id); const b = f?.querySelector('button'); return f?.getAttribute('data-status') === 'live' && !/Coming soon/.test(f.textContent ?? '') && b?.disabled === false }), 'features that work have an enabled button once a wallet is connected')
-check(['Transfer', 'Swap USDC to EURC', 'Get test funds'].every((l, i) => (feat(['cctp', 'stablefx', 'faucet'][i])?.querySelector('button')?.textContent ?? '').includes(l)), 'the buttons read Transfer, Swap USDC to EURC and Get test funds')
+check(['Transfer USDC', 'Swap USDC to EURC', 'Get test funds'].every((l, i) => (feat(['cctp', 'stablefx', 'faucet'][i])?.querySelector('button')?.textContent ?? '').includes(l)), 'the buttons read Transfer USDC, Swap USDC to EURC and Get test funds')
 ;(feat('stablefx')?.querySelector('button') as HTMLButtonElement).click()
 check(await waitFor(() => window.location.pathname === '/swap'), 'Swap USDC to EURC opens Swap', window.location.pathname)
 go('/')
 await waitFor(() => qa('[data-testid="asset-card"]').length > 0)
 check(!qa('aside nav button').some((b) => b.textContent?.trim() === 'Circle' || b.textContent?.trim() === 'Gateway'), 'there is no generic Circle menu item and no Gateway menu item')
+{
+  const groups = qa('aside nav [role="group"]').map((g) => ({ label: g.querySelector('p')?.textContent ?? '', items: [...g.querySelectorAll('[data-testid="nav-item"],[data-testid="nav-link"]')].map((n) => n.getAttribute('aria-label') ?? '') }))
+  const expected = [
+    ['Main menu', 'Dashboard,Send,Receive,Swap,Bridge,Payments,Activity,Settings'],
+    ['Payment infrastructure', 'CCTP V2,StableFX'],
+    ['Explore', 'Explore Arc,Analytics,Bridge History'],
+    ['Testnet tools', 'Faucet (opens in a new tab)'],
+  ]
+  check(groups.length === 4 && expected.every(([l, i], k) => groups[k]?.label === l && groups[k]?.items.join() === i), 'the sidebar has Main menu, Payment infrastructure, Explore and Testnet tools, in the requested order', JSON.stringify(groups))
+  check(!text().includes('Powered by Circle') && !qa('aside p').some((p) => p.textContent === 'More'), 'there is no Powered by Circle or More section in the sidebar')
+  const faucet = q('aside [data-testid="nav-link"]') as HTMLAnchorElement
+  check(faucet?.href === 'https://faucet.circle.com/' && faucet.target === '_blank' && /noopener/.test(faucet.rel), 'the Faucet entry opens Circle\'s faucet in a new tab, safely')
+  check(/independent app/.test(q('[data-testid="attribution"]')?.textContent ?? '') && /does not own or operate Circle/.test(q('[data-testid="attribution"]')?.textContent ?? ''), 'the footer credits Circle accurately and says FLUXORA does not operate its infrastructure')
+  ;(qa('aside nav button').find((b) => b.getAttribute('aria-label') === 'StableFX') as HTMLButtonElement).click()
+  check(await waitFor(() => qa('aside nav button').find((b) => b.getAttribute('aria-label') === 'StableFX')?.getAttribute('aria-current') === 'page'), 'StableFX is highlighted after it is chosen')
+  check(qa('aside nav button').find((b) => b.getAttribute('aria-label') === 'Dashboard')?.getAttribute('aria-current') !== 'page', 'and Dashboard is not highlighted at the same time')
+}
 
 console.log('Asset page')
 const usdcCard = qa('[data-testid="asset-card"]').find((c) => (c.textContent ?? '').includes('USDC') && (c.textContent ?? '').includes('USD Coin')) as HTMLElement

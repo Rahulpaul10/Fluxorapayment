@@ -150,7 +150,7 @@ console.log('Main navigation')
   check(!q('[data-testid="dashboard-menu-button"]') && !q('button[aria-label="More options"]'), 'the three-dot menu is gone')
   check(Boolean(q('[data-testid="wallet-address-short"]')) && Boolean(q('button[aria-label="Copy address"]')) && Boolean(q('button[aria-label="Show QR code"]')), 'the wallet header keeps the address, Copy and QR')
   const main = qa('[data-testid="sidebar-nav"] [data-testid="nav-item"]').slice(0, 8).map((i) => i.textContent ?? '')
-  check(JSON.stringify(main) === JSON.stringify(['Dashboard', 'Send', 'Receive', 'Swap', 'Bridge', 'Activity', 'Payments', 'Settings']), 'the main menu lists Dashboard, Send, Receive, Swap, Bridge, Activity, Payments, Settings', main.join(' | '))
+  check(JSON.stringify(main) === JSON.stringify(['Dashboard', 'Send', 'Receive', 'Swap', 'Bridge', 'Payments', 'Activity', 'Settings']), 'the main menu lists Dashboard, Send, Receive, Swap, Bridge, Payments, Activity, Settings', main.join(' | '))
   check(!q('[data-testid="mobile-nav"]') && Boolean(q('button[aria-label="Open menu"]')) && qa('[data-testid="sidebar-nav"] [data-testid="nav-item"]').length === 13, 'there is no bottom bar: the menu opens from the top bar and carries the main pages, Gateway, Cross-chain, StableFX and the three more pages')
   const routes: Record<string, string> = { dashboard: '/', send: '/send', receive: '/receive', swap: '/swap', bridge: '/bridge', history: '/history', pay: '/pay', settings: '/settings', explore: '/explore', analytics: '/analytics', bridges: '/bridges' }
   for (const [view, path] of Object.entries(routes)) {

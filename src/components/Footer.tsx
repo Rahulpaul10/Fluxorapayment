@@ -16,7 +16,7 @@ const SOCIAL = [
 ] as const
 
 /** Footer: where to read more, where to follow, the app version and one plain security note. */
-export function Footer() {
+export function Footer({ onOpenCircle }: { onOpenCircle?: () => void }) {
   return (
     <footer className="mt-16 border-t border-white/10 pb-8 pt-10 lg:mt-20" aria-label="Site footer">
       <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
@@ -52,7 +52,16 @@ export function Footer() {
           </ul>
         </nav>
       </div>
-      <p className="mt-10 flex items-start gap-2 border-t border-white/10 pt-6 text-xs text-slate-400">
+      <p className="mt-10 border-t border-white/10 pt-6 text-xs text-slate-400" data-testid="attribution">
+        FLUXORA is an independent app built on Arc. Cross-chain transfers use Circle's CCTP V2, and USDC and EURC are issued by Circle. FLUXORA does not own or operate Circle's infrastructure.
+        {onOpenCircle && (
+          <>
+            {' '}
+            <button type="button" onClick={onOpenCircle} className="font-semibold text-[var(--g2)] underline-offset-2 hover:underline">See the Circle products FLUXORA uses</button>.
+          </>
+        )}
+      </p>
+      <p className="mt-4 flex items-start gap-2 text-xs text-slate-400">
         <ShieldCheck size={15} className="mt-0.5 shrink-0 text-flux-green" aria-hidden="true" />
         <span>
           Security: FLUXORA never asks for your private key or seed phrase. Every transaction is signed in your own wallet. Arc mainnet moves real funds and transactions cannot be reversed, so check each prompt before you approve it.

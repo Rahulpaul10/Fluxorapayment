@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import clsx from 'clsx'
 import type { View } from '@/lib/router'
-import { MAIN_NAV, MORE_NAV, activeNavView, type NavItem } from '@/lib/navigation'
+import { MAIN_NAV, EXPLORE_NAV, activeNavView, type NavItem } from '@/lib/navigation'
 import { VIEW_THEMES } from '@/lib/theme'
 import { prefetchView } from '@/lib/viewLoaders'
 
@@ -54,7 +54,7 @@ export function MobileNav({ view, navigate }: { view: View; navigate: (v: View) 
           <Tab key={item.view} item={item} active={item.view === active} onClick={navigate} />
         ))}
         <span className="my-3 w-px shrink-0 bg-white/10" role="separator" aria-hidden="true" />
-        {MORE_NAV.map((item) => (
+        {EXPLORE_NAV.map((item) => (
           <Tab key={item.view} item={item} active={item.view === active} onClick={navigate} />
         ))}
       </div>

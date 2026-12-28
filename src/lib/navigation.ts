@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react'
-import { ArrowLeftRight, Landmark } from 'lucide-react'
+import { ArrowLeftRight, Droplets, Waypoints } from 'lucide-react'
 import type { View } from './router'
 
 /** One entry in the main navigation. Every entry opens an existing page. */
@@ -15,23 +15,31 @@ export interface NavItem {
 /** Stable key for a menu entry (two entries can share a page when they point at different cards). */
 export const navKey = (item: NavItem): string => item.anchor ?? item.view
 
-/** The main menu, in order. Activity is the History page; Payments is the Pay page (requests, receipts, payment links). */
+/** MAIN MENU, in order. Activity is the History page; Payments is the Pay page (requests, receipts, payment links). */
 export const MAIN_NAV: NavItem[] = [
   { view: 'dashboard', label: 'Dashboard' },
   { view: 'send', label: 'Send' },
   { view: 'receive', label: 'Receive' },
   { view: 'swap', label: 'Swap' },
   { view: 'bridge', label: 'Bridge' },
-  { view: 'history', label: 'Activity' },
   { view: 'pay', label: 'Payments' },
+  { view: 'history', label: 'Activity' },
   { view: 'settings', label: 'Settings' },
 ]
 
-/** Circle's features that work, each linking to its card on the dashboard. */
-export const CIRCLE_NAV: NavItem[] = [
-  { view: 'dashboard', label: 'Cross-chain', icon: Landmark, anchor: 'feature-cctp' },
+/** PAYMENT INFRASTRUCTURE: the features that work, each opening its card on the dashboard. */
+export const INFRA_NAV: NavItem[] = [
+  { view: 'dashboard', label: 'CCTP V2', icon: Waypoints, anchor: 'feature-cctp' },
   { view: 'dashboard', label: 'StableFX', icon: ArrowLeftRight, anchor: 'feature-stablefx' },
 ]
+
+/** TESTNET TOOLS: links that open outside the app, in a new tab. */
+export interface ExternalNavItem {
+  label: string
+  href: string
+  icon: LucideIcon
+}
+export const TOOLS_NAV: ExternalNavItem[] = [{ label: 'Faucet', href: 'https://faucet.circle.com/', icon: Droplets }]
 
 /** Scrolls to an element that may not be on screen yet (the page is still opening). Gives up after about a second. */
 export function scrollToAnchor(id: string, tries = 0): void {
@@ -43,11 +51,11 @@ export function scrollToAnchor(id: string, tries = 0): void {
   } else if (tries < 16) window.setTimeout(() => scrollToAnchor(id, tries + 1), 60)
 }
 
-/** The pages that used to sit behind the three-dot menu or deeper in the app, still one tap away. */
-export const MORE_NAV: NavItem[] = [
+/** EXPLORE: the pages that sit beside the main menu. */
+export const EXPLORE_NAV: NavItem[] = [
   { view: 'explore', label: 'Explore Arc' },
   { view: 'analytics', label: 'Analytics' },
-  { view: 'bridges', label: 'Bridge history' },
+  { view: 'bridges', label: 'Bridge History' },
 ]
 
 /** The Payments group: Pay plus the three payment tools. They share one tab strip under the main menu. */

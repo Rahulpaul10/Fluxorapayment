@@ -1,8 +1,8 @@
-import { memo, useEffect, useRef } from 'react'
+import { memo, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import clsx from 'clsx'
-import { PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
+import { ExternalLink, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
 import type { View } from '@/lib/router'
-import { CIRCLE_NAV, MAIN_NAV, MORE_NAV, activeNavView, navKey, scrollToAnchor, type NavItem } from '@/lib/navigation'
+import { EXPLORE_NAV, INFRA_NAV, MAIN_NAV, TOOLS_NAV, activeNavView, navKey, scrollToAnchor, type ExternalNavItem, type NavItem } from '@/lib/navigation'
 import { VIEW_THEMES } from '@/lib/theme'
 import { prefetchView } from '@/lib/viewLoaders'
 import { Wordmark, LogoMark } from './Logo'
@@ -26,7 +26,7 @@ const NavButton = memo(function NavButton({ item, active, collapsed, onClick }: 
       data-anchor={item.anchor}
       data-testid="nav-item"
       className={clsx(
-        'group relative flex min-h-[46px] w-full items-center gap-3 rounded-2xl px-3 text-sm font-semibold transition-colors',
+        ROW,
         collapsed && 'lg:justify-center lg:px-0',
         active ? 'nav-active text-white' : 'text-slate-400 hover:bg-white/5 hover:text-white',
       )}
@@ -38,6 +38,40 @@ const NavButton = memo(function NavButton({ item, active, collapsed, onClick }: 
   )
 })
 
+const ROW = 'group relative flex min-h-[46px] w-full items-center gap-3 rounded-2xl px-3 text-sm font-semibold transition-colors'
+
+/** A link that leaves the app (opens in a new tab). */
+function ExternalLinkItem({ item, collapsed }: { item: ExternalNavItem; collapsed: boolean }) {
+  const Icon = item.icon
+  return (
+    <a
+      href={item.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${item.label} (opens in a new tab)`}
+      title={collapsed ? item.label : undefined}
+      data-testid="nav-link"
+      className={clsx(ROW, 'text-slate-400 hover:bg-white/5 hover:text-white', collapsed && 'lg:justify-center lg:px-0')}
+    >
+      <Icon size={19} className="shrink-0" aria-hidden="true" />
+      <span className={clsx(collapsed && 'lg:hidden')}>{item.label}</span>
+      <ExternalLink size={14} className={clsx('ml-auto shrink-0 opacity-60', collapsed && 'lg:hidden')} aria-hidden="true" />
+    </a>
+  )
+}
+
+/** One labelled section of the menu. Collapsed, the label becomes a thin divider. */
+function NavGroup({ label, collapsed, first, children }: { label: string; collapsed: boolean; first?: boolean; children: ReactNode }) {
+  const id = useId()
+  return (
+    <div role="group" aria-labelledby={id} className={clsx(!first && 'mt-5')}>
+      {!first && collapsed && <span className="mx-3 mb-3 block h-px bg-white/10 max-lg:hidden" aria-hidden="true" />}
+      <p id={id} className={clsx('label px-3 pb-2', collapsed && 'lg:hidden')}>{label}</p>
+      <div className="flex flex-col gap-1">{children}</div>
+    </div>
+  )
+}
+
 /**
  * The main menu. On desktop it is a collapsible left sidebar (icons only when collapsed); on phones and tablets the
  * same menu slides in from the left as a drawer, opened from the top bar. It replaces the old bottom tab bar.
@@ -45,6 +79,9 @@ const NavButton = memo(function NavButton({ item, active, collapsed, onClick }: 
 export function Sidebar({ view, navigate, collapsed, onToggle, open, onClose }: { view: View; navigate: (v: View) => void; collapsed: boolean; onToggle: () => void; open: boolean; onClose: () => void }) {
   const active = activeNavView(view)
   const closeRef = useRef<HTMLButtonElement>(null)
+  // The feature entry the visitor last chose on the dashboard. It stays highlighted until they leave that page.
+  const [picked, setPicked] = useState<{ anchor: string; view: View }>()
+  const pickedHere = picked !== undefined && picked.view === view
 
   useEffect(() => {
     if (!open) return
@@ -55,7 +92,8 @@ export function Sidebar({ view, navigate, collapsed, onToggle, open, onClose }: 
   }, [open, onClose])
 
   const go = (item: NavItem) => {
-    // A Circle feature entry opens the dashboard and scrolls to its card; every other entry opens its own page.
+    // A feature entry opens the dashboard and scrolls to its card; every other entry opens its own page.
+    setPicked(item.anchor ? { anchor: item.anchor, view: item.view } : undefined)
     if (item.anchor) {
       if (view !== item.view) navigate(item.view)
       scrollToAnchor(item.anchor)
@@ -87,20 +125,27 @@ export function Sidebar({ view, navigate, collapsed, onToggle, open, onClose }: 
               <X size={20} aria-hidden="true" />
             </button>
           </div>
-          <nav className="flex flex-col gap-1" aria-label="Main" data-testid="sidebar-nav">
-            {MAIN_NAV.map((item) => (
-              <NavButton key={navKey(item)} item={item} active={item.view === active} collapsed={collapsed} onClick={go} />
-            ))}
-            <p className={clsx('label px-3 pb-1 pt-6', collapsed && 'lg:hidden')}>Powered by Circle</p>
-            {collapsed && <span className="mx-3 my-3 h-px bg-white/10 max-lg:hidden" aria-hidden="true" />}
-            {CIRCLE_NAV.map((item) => (
-              <NavButton key={navKey(item)} item={item} active={!item.anchor && item.view === active} collapsed={collapsed} onClick={go} />
-            ))}
-            <p className={clsx('label px-3 pb-1 pt-6', collapsed && 'lg:hidden')}>More</p>
-            {collapsed && <span className="mx-3 my-3 h-px bg-white/10 max-lg:hidden" aria-hidden="true" />}
-            {MORE_NAV.map((item) => (
-              <NavButton key={navKey(item)} item={item} active={item.view === active} collapsed={collapsed} onClick={go} />
-            ))}
+          <nav aria-label="Main" data-testid="sidebar-nav">
+            <NavGroup label="Main menu" collapsed={collapsed} first>
+              {MAIN_NAV.map((item) => (
+                <NavButton key={navKey(item)} item={item} active={item.view === active && !(item.view === 'dashboard' && pickedHere)} collapsed={collapsed} onClick={go} />
+              ))}
+            </NavGroup>
+            <NavGroup label="Payment infrastructure" collapsed={collapsed}>
+              {INFRA_NAV.map((item) => (
+                <NavButton key={navKey(item)} item={item} active={pickedHere && picked?.anchor === item.anchor} collapsed={collapsed} onClick={go} />
+              ))}
+            </NavGroup>
+            <NavGroup label="Explore" collapsed={collapsed}>
+              {EXPLORE_NAV.map((item) => (
+                <NavButton key={navKey(item)} item={item} active={item.view === active} collapsed={collapsed} onClick={go} />
+              ))}
+            </NavGroup>
+            <NavGroup label="Testnet tools" collapsed={collapsed}>
+              {TOOLS_NAV.map((item) => (
+                <ExternalLinkItem key={item.label} item={item} collapsed={collapsed} />
+              ))}
+            </NavGroup>
           </nav>
         </div>
         <div className="mt-6 space-y-3">

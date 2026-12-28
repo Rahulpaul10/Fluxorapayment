@@ -61,7 +61,7 @@ export function Shell({ view, navigate, children }: { view: View; navigate: (v: 
               {view !== 'dashboard' && view !== 'explore' && <BackButton navigate={navigate} />}
               {isPaymentView(view) && <PaymentsTabs view={view} navigate={navigate} />}
               {children}
-              <Footer />
+              <Footer onOpenCircle={() => navigate('circle')} />
             </main>
           </div>
         </div>
