@@ -4,6 +4,8 @@ import { useAccount, usePublicClient } from 'wagmi'
 import { getPublicClient } from 'wagmi/actions'
 import type { Hex } from 'viem'
 import { config } from '@/config/wallet'
+import { SUI_BRIDGE_ENABLED, SUI_DOMAIN } from '@/config/sui'
+import { verifySuiArrival } from '@/lib/suiNonce'
 import { ARC_CHAIN_ID, asChainId } from '@/config/networks'
 import { useActivityLog } from '@/lib/activity'
 import {
@@ -117,7 +119,8 @@ export function useCctpTransfers() {
         if (iris && next.destinationDomain !== undefined) {
           const destChain = chainForDomain(next.destinationDomain)
           const dest = destChain ? getPublicClient(config, { chainId: asChainId(destChain) }) : undefined
-          const check = await verifyDestination(dest, iris)
+          // A transfer to Sui is checked against Sui itself (only when the Sui route is enabled); otherwise it stays unconfirmed.
+          const check = !destChain && SUI_BRIDGE_ENABLED && next.destinationDomain === SUI_DOMAIN ? await verifySuiArrival(iris) : await verifyDestination(dest, iris)
           next.destinationVerified = check.verified
           next.destinationTxHash = check.txHash ?? iris.destinationTxHash
           next.verifiedVia = check.via

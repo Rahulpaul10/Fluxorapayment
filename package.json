@@ -42,7 +42,10 @@
     "test:hub": "bun run scripts/test-circle-hub.ts",
     "test:payments": "bun run scripts/test-payments-ui.tsx",
     "test:circle": "bun run scripts/test-circle.ts",
-    "test:circle-ui": "bun run scripts/test-circle-ui.tsx"
+    "test:circle-ui": "bun run scripts/test-circle-ui.tsx",
+    "test:sui": "bun run scripts/test-sui-cctp.ts",
+    "test:sui-ui": "bun run scripts/test-sui-ui.tsx",
+    "test:sui-route": "bun run scripts/test-sui-route.tsx"
   },
   "dependencies": {
     "@circle-fin/adapter-viem-v2": "^1.19.2",
@@ -52,6 +55,8 @@
     "@circle-fin/smart-contract-platform": "^10.8.1",
     "@circle-fin/user-controlled-wallets": "^10.8.1",
     "@circle-fin/w3s-pw-web-sdk": "^1.1.11",
+    "@mysten/dapp-kit-react": "3.0.6",
+    "@mysten/sui": "3.2.0",
     "@openzeppelin/contracts": "5.6.1",
     "@tanstack/react-query": "^5.62.7",
     "@web3icons/react": "^4.0.0",

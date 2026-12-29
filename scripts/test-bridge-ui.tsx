@@ -129,6 +129,8 @@ await waitFor(() => document.getElementById('bridge-amt') !== null)
 ;(document.querySelector('button[aria-label="Swap direction"]') as HTMLButtonElement).click() // Arc -> Ethereum
 await waitFor(() => text().includes('Bridge to Ethereum'))
 check(text().includes('Bridge to Ethereum'), 'the page is set up for Arc to Ethereum with the wallet on Arc')
+check(!document.querySelector('select option[value="sui"]') && !/\bSui\b/.test(text()), 'with the Sui flag off (the default) the Bridge page shows no trace of Sui')
+check([...(document.querySelectorAll('#net-From option, #net-To option') as NodeListOf<HTMLOptionElement>)].map((o) => o.textContent).filter((v, i, all) => all.indexOf(v) === i).length === 7, 'and lists exactly the seven existing networks')
 
 const amountIs = async (value: string) => {
   setValue('bridge-amt', value)

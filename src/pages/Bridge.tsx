@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 import { erc20Abi, isAddress, type EIP1193Provider, type Hex } from 'viem'
 import { useAccount, usePublicClient, useReadContract, useSwitchChain } from 'wagmi'
 import { useQuery } from '@tanstack/react-query'
@@ -26,6 +26,10 @@ import { bridgePresets } from '@/lib/universalRoute'
 import { Card, Notice, PageTitle, Row, Segmented, Spinner, TokenIcon } from '@/components/ui'
 import { USDC } from '@/lib/tokens'
 import { ConnectKitButton } from 'connectkit'
+import { SUI_BRIDGE_ENABLED } from '@/config/sui'
+
+// The Sui route (Arc <-> Sui) is a separate, lazily loaded branch. It exists only when VITE_ENABLE_SUI_BRIDGE=true.
+const SuiBridgeRoute = lazy(() => import('@/components/bridge/SuiBridgeRoute'))
 
 type Speed = 'FAST' | 'SLOW'
 interface StepView {
@@ -36,7 +40,7 @@ interface StepView {
   error?: string
 }
 
-function NetworkPick({ label, value, onChange, exclude }: { label: string; value: number; onChange: (id: number) => void; exclude?: number }) {
+function NetworkPick({ label, value, onChange, exclude, onSui }: { label: string; value: number; onChange: (id: number) => void; exclude?: number; onSui?: () => void }) {
   return (
     <div className="glass-inner rounded-2xl p-4">
       <label className="label" htmlFor={`net-${label}`}>
@@ -45,7 +49,7 @@ function NetworkPick({ label, value, onChange, exclude }: { label: string; value
       <select
         id={`net-${label}`}
         value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
+        onChange={(e) => (e.target.value === 'sui' ? onSui?.() : onChange(Number(e.target.value)))}
         className="field mt-2 !bg-navy-900"
       >
         {NETWORKS.filter((n) => n.id !== exclude).map((n) => (
@@ -53,17 +57,38 @@ function NetworkPick({ label, value, onChange, exclude }: { label: string; value
             {n.name}
           </option>
         ))}
+        {onSui && <option value="sui">Sui</option>}
       </select>
     </div>
   )
 }
 
-export function Bridge({ navigate, params }: { navigate?: (view: View, search?: string) => void; params?: URLSearchParams } = {}) {
+type BridgeProps = { navigate?: (view: View, search?: string) => void; params?: URLSearchParams }
+
+/**
+ * The Bridge page. Arc <-> Sui (when enabled) runs in its own panel; every other route is the existing bridge below,
+ * unchanged. With the Sui flag off this renders exactly the existing bridge and nothing about Sui is loaded.
+ */
+export function Bridge(props: BridgeProps = {}) {
+  const [sui, setSui] = useState<{ initialFrom: 'arc' | 'sui' } | undefined>()
+  const [evmPreset, setEvmPreset] = useState<{ from?: number; to?: number }>()
+  if (!SUI_BRIDGE_ENABLED) return <EvmBridge {...props} />
+  if (sui) {
+    return (
+      <Suspense fallback={<Card className="mx-auto max-w-xl"><p className="flex items-center gap-2 text-sm text-slate-300"><Spinner /> Loading the Sui route…</p></Card>}>
+        <SuiBridgeRoute initialFrom={sui.initialFrom} navigate={props.navigate} onPickEvm={(from, to) => { setEvmPreset({ from, to }); setSui(undefined) }} />
+      </Suspense>
+    )
+  }
+  return <EvmBridge {...props} initial={evmPreset} onPickSui={(side) => setSui({ initialFrom: side === 'from' ? 'sui' : 'arc' })} />
+}
+
+function EvmBridge({ navigate, params, initial, onPickSui }: BridgeProps & { initial?: { from?: number; to?: number }; onPickSui?: (side: 'from' | 'to') => void }) {
   const { address, isConnected, chainId, connector } = useAccount()
   const { switchChainAsync, isPending: switching } = useSwitchChain()
 
   // Universal Pay (or a link) can open this page with the route and amount filled in; only valid values are used.
-  const [preset] = useState(() => bridgePresets(params))
+  const [preset] = useState(() => (initial?.from !== undefined && initial?.to !== undefined ? { ...bridgePresets(params), from: initial.from, to: initial.to } : bridgePresets(params)))
   const [fromId, setFromId] = useState(preset.from ?? NETWORKS[1].id) // Ethereum -> Arc by default
   const [toId, setToId] = useState(preset.to ?? NETWORKS[0].id)
   const [amount, setAmount] = useState(preset.amount ?? '')
@@ -363,13 +388,13 @@ export function Bridge({ navigate, params }: { navigate?: (view: View, search?: 
       <Card className="mx-auto max-w-xl space-y-4">
         <Notice tone="warn">Mainnet. Bridging burns USDC on the source network and mints it on the destination. It cannot be undone.</Notice>
 
-        <NetworkPick label="From" value={fromId} onChange={(id) => { setFromId(id); if (id === toId) setToId(fromId) }} exclude={toId} />
+        <NetworkPick label="From" value={fromId} onChange={(id) => { setFromId(id); if (id === toId) setToId(fromId) }} exclude={toId} onSui={onPickSui && (() => onPickSui('from'))} />
         <div className="relative z-10 -my-6 flex justify-center">
           <button onClick={swapDirection} className="rounded-xl border border-white/10 bg-navy-800 p-2.5 text-[var(--a)] shadow-cyan hover:bg-navy-700" aria-label="Swap direction">
             <ArrowDown size={18} />
           </button>
         </div>
-        <NetworkPick label="To" value={toId} onChange={(id) => { setToId(id); if (id === fromId) setFromId(toId) }} exclude={fromId} />
+        <NetworkPick label="To" value={toId} onChange={(id) => { setToId(id); if (id === fromId) setFromId(toId) }} exclude={fromId} onSui={onPickSui && (() => onPickSui('to'))} />
 
         <div className="glass-inner rounded-2xl p-4">
           <div className="flex items-center justify-between">

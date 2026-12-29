@@ -31,7 +31,8 @@ export const useAutoReconnect = (): boolean => useSyncExternalStore(subscribe, r
 
 /** Keys this app writes that hold what you did here (not the theme or wallet-connection choice). */
 const DATA_PREFIX = 'fluxora:'
-const KEEP = new Set(['fluxora:theme', 'fluxora:sidebar:v1', AUTO_RECONNECT_KEY])
+// The Arc <-> Sui transfer record is kept: it is how an unfinished transfer (USDC already burned) is resumed.
+const KEEP = new Set(['fluxora:theme', 'fluxora:sidebar:v1', 'fluxora:bridge-sui:v1', AUTO_RECONNECT_KEY])
 
 /** Removes saved activity, payment records, address book and cached feeds from this browser. Returns how many entries went. */
 export function clearSavedData(): number {

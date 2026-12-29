@@ -26,6 +26,7 @@ Built with [Arc Studio](https://studio.arc.io)
 | Receive: address, QR code, copy and share | Live |
 | Swap through Uniswap pools on Arc with live quotes, slippage and minimum received | Live for USDC/EURC, USDC/WETH, USDC/cirBTC and WETH/cirBTC (existing Arc tokens, no FLUXORA token needed). Other pairs say that no pool exists |
 | Bridge USDC with Circle CCTP between Arc, Ethereum, Base, Arbitrum, OP, Polygon, Avalanche | Live, quotes from Circle |
+| Arc ↔ Sui USDC bridge with Circle CCTP V2 (Standard Transfer, the only mode Circle supports for these two networks). Separate Arc and Sui wallets, a review and explicit confirmation before every transfer, Circle's attestation checked against what you confirmed, and success shown only after the destination confirms. Appears in the Bridge network selectors only when `VITE_ENABLE_SUI_BRIDGE=true` | Off by default. Built on mainnet only. Verified offline, against read-only mainnet data and with mocked wallets. Audited (see docs/sui-bridge-audit.md). Not yet verified with a real Sui wallet and a real transfer, and not independently reviewed: do not call it production-ready until both are done |
 | Pay: payment links and QR codes | Live |
 | Pay: onchain requests and receipts | Needs your deployment ("Contract Not Deployed" until then) |
 | History with search and filters | Live; scans recent Arc blocks, "Load older" goes further back |
@@ -56,6 +57,9 @@ bun run test:send           # Send gas reserve: Max, near-full-balance and insuf
 bun run test:account        # wallet account consistency: shown account, transaction sender and wallet account must match (no network)
 bun run test:bridge         # bridge fee math, failure explanations, Retry gate and CCTP configuration (reads Arc)
 bun run test:bridge-ui      # the Bridge page with a stand-in for Circle's kit: small amounts, failures, Retry
+bun run test:sui            # Arc <-> Sui: addresses, transactions, Circle messages, read-only mainnet checks (sends nothing)
+bun run test:sui-ui         # the Arc <-> Sui panel with fake wallets (they only record, never broadcast)
+bun run test:sui-route      # the Sui route behind the Bridge selector, with the real Sui wallet runtime (no wallet installed)
 bun run content:refresh    # read Arc's ecosystem page, blog and docs into the feed (public/arc-content.json) and the built-in copy (needs internet)
 bun run content:feed       # the same, feed only (writes public/arc-content.json)
 bun run test:arc-feed      # the feed's checks, refresh policy and fallbacks, plus Arc's real GitHub releases
@@ -80,6 +84,8 @@ bun run gen:abis            # after changing contracts: refresh the app's ABIs
 All public. Full list and meaning in [`.env.example`](.env.example) and [`docs/CONFIGURATION.md`](docs/CONFIGURATION.md).
 
 - `VITE_WALLETCONNECT_PROJECT_ID` (optional) enables WalletConnect
+- `VITE_ENABLE_SUI_BRIDGE` (optional, default off) shows Sui in the Bridge selectors. Turn it on only after you have verified the Arc ↔ Sui route yourself and had it independently reviewed
+- `VITE_SUI_GRPC_URL` (optional) your own https Sui gRPC endpoint; defaults to the public Sui mainnet fullnode
 - `VITE_APP_URL` (optional) public URL shown to wallets; empty uses the page's own origin
 - `VITE_ARC_RPC_URL`, `VITE_ARC_EXPLORER_URL`, `VITE_RPC_URL_<chainId>`, `VITE_EXPLORER_URL_<chainId>` (optional) network overrides
 - `VITE_FLUXORA_TOKEN_ADDRESS`, `VITE_FLUXORA_PAYMENTS_ADDRESS` set after you deploy. Until the payments address is set, the Pay page shows only the direct send flow; the Request and Receipts tabs appear once it is set
